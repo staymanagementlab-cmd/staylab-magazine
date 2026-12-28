@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>스테이랩 매거진 · 2027년 1월호</title>
+<style>
+/* ============ 토큰 ============ */
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --fill-2: #ECEEF2;
+  --text: #111214;
+  --quiet: #565B63;
+  --faint: #666B73;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --accent: #111214;
+  --accent-soft: #EEF0F4;
+
+  --red-bg: #FDECEC;   --red-fg: #B3261E;   --red-solid: #B3261E; --on-red: #FFFFFF;
+  --blue-bg: #E3F0F9;  --blue-fg: #1B5580;  --blue-dot: #2F7DB5;
+  --gray-bg: #EEF0F4;  --gray-fg: #565B63;  --gray-dot: #666B73;
+  --amber-bg: #FBEFD8; --amber-fg: #8A4700;
+  --green-bg: #E4F1EA; --green-fg: #2B5E48;
+
+  --tag-gov-bg: #E9ECF8;  --tag-gov-fg: #364077;
+  --tag-bank-bg: #E3F0F9; --tag-bank-fg: #1B5580;
+  --tag-corp-bg: #E4F1EA; --tag-corp-fg: #2B5E48;
+  --tag-reg-bg: #FBEFD8;  --tag-reg-fg: #8A4700;
+
+  --border: #ECEEF2;
+  --radius-card: 20px;
+  --radius-part: 12px;
+  --shadow-sheet: 0 8px 28px rgb(0 0 0 / .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --fill-2: rgb(255 255 255 / .14);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #8F96A2;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --accent: #F4F5F7;
+    --accent-soft: rgb(255 255 255 / .11);
+
+    --red-bg: rgb(255 107 110 / .22); --red-fg: #FFB4B4; --red-solid: #FF6B6E; --on-red: #111214;
+    --blue-bg: rgb(111 182 232 / .18); --blue-fg: #B4DDF8; --blue-dot: #6FB6E8;
+    --gray-bg: rgb(255 255 255 / .08); --gray-fg: #C3C9D3; --gray-dot: #9AA3B2;
+    --amber-bg: rgb(251 146 60 / .20); --amber-fg: #FDBA74;
+    --green-bg: rgb(125 194 160 / .18); --green-fg: #B5E3CD;
+
+    --tag-gov-bg: rgb(154 167 232 / .18); --tag-gov-fg: #C9D1FA;
+    --tag-bank-bg: rgb(111 182 232 / .18); --tag-bank-fg: #B4DDF8;
+    --tag-corp-bg: rgb(125 194 160 / .18); --tag-corp-fg: #B5E3CD;
+    --tag-reg-bg: rgb(224 164 112 / .18); --tag-reg-fg: #F6D3AF;
+
+    --border: rgb(255 255 255 / .10);
+  }
+}
+
+/* ============ 기본 ============ */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light dark;
+  background: var(--ground);
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+html.font-lg { font-size: 19px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body.modal-open { overflow: hidden; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { appearance: none; -webkit-appearance: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: 2px;
+}
+a { color: var(--accent); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ============ 상단 바 ============ */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--ground);
+  border-bottom: 1px solid var(--border);
+  padding: .5rem 1rem;
+}
+.topbar-inner { max-width: 72rem; margin: 0 auto; display: flex; flex-direction: column; gap: .4rem; }
+.topbar-row { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.brand { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
+.brand-name {
+  font-family: Hahmlet, "Noto Serif CJK KR", Georgia, serif;
+  font-weight: 800; font-size: 1.12rem; letter-spacing: -.01em; white-space: nowrap;
+}
+.brand-issue { font-size: .78rem; color: var(--quiet); font-weight: 600; white-space: nowrap; }
+
+.pill {
+  appearance: none; border: 0; font: inherit; font-size: .82rem; font-weight: 700;
+  background: var(--fill); color: var(--text);
+  border-radius: 999px; padding: .45rem .8rem; min-height: 2.75rem;
+  display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; white-space: nowrap;
+  transition: transform .12s ease-out, background .15s ease-out;
+}
+.pill:active { transform: scale(.97); }
+.pill[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.pill-mode { flex: 1; min-width: 0; justify-content: center; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 760px) {
+  .topbar-inner { flex-direction: row; align-items: center; gap: .65rem; }
+  .topbar-row:first-child { flex: 1; min-width: 0; }
+  .topbar-row:last-child { flex: none; }
+  .pill-mode { flex: none; min-width: 9.5rem; }
+}
+.pill-mode.is-save { background: var(--accent-soft); color: var(--accent); }
+.pill-wipe { color: var(--quiet); }
+
+/* ============ 레이아웃 ============ */
+.app {
+  max-width: 72rem; margin: 0 auto;
+  padding: 0 1rem calc(2.25rem + env(safe-area-inset-bottom));
+}
+.tabs-row { display: flex; justify-content: center; padding: .65rem 0 .35rem; }
+.tabs {
+  display: inline-flex; background: var(--fill-2); border-radius: 999px; padding: .25rem; gap: .15rem;
+  max-width: 100%;
+}
+.tab {
+  appearance: none; border: 0; font: inherit; font-weight: 700; font-size: .9rem;
+  min-height: 2.75rem; padding: .35rem 1.05rem; border-radius: 999px;
+  background: transparent; color: var(--quiet); cursor: pointer; white-space: nowrap;
+  transition: transform .12s ease-out, background .15s ease-out;
+}
+.tab:active { transform: scale(.97); }
+.tab[aria-selected="true"] { background: var(--card); color: var(--text); }
+.web-doc-link { text-align: center; margin: .05rem 0 .4rem; }
+.web-doc-link a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem;
+  padding: .3rem .9rem; font-size: .88rem; font-weight: 700; color: var(--text);
+  text-decoration: underline; text-underline-offset: 3px; border-radius: 999px;
+}
+.web-doc-link a:active { opacity: .7; }
+
+/* ============ 버튼 ============ */
+.btn {
+  appearance: none; border: 0; font: inherit; font-weight: 700; font-size: .925rem;
+  min-height: 3rem; padding: .65rem 1rem; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  text-align: center; text-decoration: none; line-height: 1.35; cursor: pointer;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .42; cursor: not-allowed; }
+.btn-primary { background: var(--key); color: var(--on-key); }
+.btn-danger { background: var(--red-solid); color: var(--on-red); }
+.btn-danger-outline { background: var(--red-bg); color: var(--red-fg); }
+.btn-sm { min-height: 2.75rem; font-size: .85rem; padding: .45rem .8rem; }
+.btn-block { width: 100%; }
+.btn-script { background: var(--accent-soft); color: var(--accent); }
+
+/* ============ 카드 ============ */
+.card { background: var(--card); border-radius: var(--radius-card); padding: 1.25rem; }
+.card + .card { margin-top: .75rem; }
+.grid-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; margin-top: .85rem; }
+.grid-cards > * { min-width: 0; }
+.prog { min-width: 0; }
+table.elig { table-layout: fixed; }
+@media (min-width: 760px) {
+  .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .grid-cards > .span-2 { grid-column: 1 / -1; }
+}
+
+/* ============ 마법사 ============ */
+.wizard-head { margin: .4rem 0 .75rem; }
+.progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .4rem; }
+.progress-count { font-weight: 800; font-size: .95rem; color: var(--accent); }
+.progress-step { font-size: .82rem; color: var(--quiet); font-weight: 600; }
+.progress-track { display: flex; gap: .22rem; height: .5rem; }
+.seg { flex: 1; border-radius: 999px; background: var(--fill-2); }
+.seg.on { background: var(--key); }
+
+.wizard-card { padding: 1.5rem 1.25rem 1.35rem; }
+@media (min-width: 760px) { .wizard-card { padding: 2rem 2rem 1.75rem; } }
+.slide-in { animation: slideIn .24s ease-out both; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .slide-in { animation: none; } }
+
+.card-kicker { font-size: .8rem; font-weight: 800; color: var(--accent); letter-spacing: .02em; }
+.card-title {
+  font-family: Hahmlet, "Noto Serif CJK KR", Georgia, serif;
+  font-size: 1.55rem; line-height: 1.32; font-weight: 800; letter-spacing: -.02em;
+  margin: .35rem 0 .35rem; text-wrap: balance;
+}
+@media (min-width: 760px) { .card-title { font-size: 1.85rem; } }
+.card-sub { margin: 0; color: var(--quiet); font-size: .92rem; }
+
+.field { margin-top: 1.45rem; }
+.field-label { font-weight: 800; font-size: 1rem; margin-bottom: .2rem; }
+.field-hint { margin: 0 0 .6rem; color: var(--quiet); font-size: .84rem; }
+
+.chip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; }
+.chip-grid.chips-auto { grid-template-columns: none; display: flex; flex-wrap: wrap; }
+.chip {
+  appearance: none; border: 0; font: inherit; font-size: .93rem; font-weight: 600;
+  background: var(--fill); color: var(--text);
+  border-radius: 999px; padding: .55rem 1rem; min-height: 2.875rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  cursor: pointer; text-align: center; line-height: 1.3;
+  transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); font-weight: 700; }
+.chip.multi { border-radius: 14px; justify-content: flex-start; text-align: left; padding: .65rem .9rem; }
+.chip.multi::before {
+  content: ""; width: 1.15rem; height: 1.15rem; border-radius: .35rem; flex: none;
+  border: 1.5px solid var(--quiet); display: inline-flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 900; line-height: 1;
+}
+.chip.multi[aria-pressed="true"]::before {
+  content: "✓"; border-color: var(--on-key); background: var(--on-key); color: var(--key);
+}
+
+/* 용어 풀이 */
+.glossary { margin-top: 1.25rem; background: var(--fill); border-radius: var(--radius-part); padding: .35rem .95rem; }
+.glossary-btn {
+  appearance: none; border: 0; background: none; width: 100%; font: inherit; font-weight: 800;
+  min-height: 2.875rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  color: var(--text); cursor: pointer; text-align: left; padding: 0;
+}
+.g-ico { display: inline-block; font-size: 1.1rem; color: var(--quiet); transition: transform .15s ease-out; }
+.glossary-btn[aria-expanded="true"] .g-ico { transform: rotate(45deg); }
+.glossary-list { margin: 0 0 .85rem; display: grid; gap: .65rem; }
+.glossary-list div { margin: 0; }
+.glossary-list dt { font-weight: 800; font-size: .9rem; }
+.glossary-list dd { margin: .1rem 0 0; font-size: .86rem; color: var(--quiet); }
+
+/* 메모 */
+.memo-area {
+  width: 100%; min-height: 6.5rem; resize: vertical;
+  background: var(--fill); border: 0; border-radius: var(--radius-part);
+  padding: .8rem .9rem; font: inherit; font-size: .95rem; line-height: 1.55;
+  color: var(--text);
+}
+.memo-area::placeholder { color: var(--faint); }
+.memo-area:focus { outline: none; box-shadow: 0 0 0 2px var(--key); }
+.memo-remind { margin: .5rem 0 0; font-size: .8rem; color: var(--quiet); }
+.memo-match { margin-top: .85rem; background: var(--fill); border-radius: var(--radius-part); padding: .8rem .9rem; }
+.memo-empty { margin: 0; font-size: .85rem; color: var(--quiet); }
+.memo-head { margin: 0 0 .55rem; font-size: .86rem; font-weight: 800; }
+.memo-count { color: var(--accent); }
+.memo-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.memo-chip {
+  display: inline-flex; flex-direction: column; gap: .05rem;
+  background: var(--card); border-radius: 10px; padding: .4rem .65rem; font-size: .82rem;
+}
+.memo-chip strong { font-weight: 700; }
+.memo-chip small { color: var(--quiet); font-size: .74rem; }
+
+/* 체크 줄 */
+.checkline {
+  display: flex; align-items: flex-start; gap: .65rem; min-height: 2.875rem;
+  padding: .45rem 0; cursor: pointer; font-size: .93rem;
+}
+.checkline > span { flex: 1; min-width: 0; padding-top: .1rem; }
+.checkline small { display: block; color: var(--quiet); font-size: .78rem; font-weight: 400; }
+.checkline input[type="checkbox"] { margin-top: .28rem; }
+
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 1.4rem; height: 1.4rem; border-radius: .4rem; flex: none;
+  border: 1.5px solid var(--quiet); background: transparent;
+  display: inline-grid; place-content: center; cursor: pointer;
+}
+input[type="checkbox"]::before {
+  content: ""; width: .78rem; height: .78rem; transform: scale(0);
+  transition: transform .12s ease-out;
+  background: var(--on-key);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+input[type="checkbox"]:checked { background: var(--key); border-color: var(--key); }
+input[type="checkbox"]:checked::before { transform: scale(1); }
+input[type="checkbox"]:disabled { opacity: .38; cursor: not-allowed; }
+
+.rent-line { margin-top: 1rem; background: var(--fill); border-radius: var(--radius-part); padding: .55rem .9rem; }
+.doc-checks { display: flex; flex-direction: column; gap: 0; }
+.doc-checks .checkline { justify-content: flex-start; }
+.docs-none-btn { margin-top: .5rem; }
+
+.wizard-nav {
+  position: sticky; bottom: 0; z-index: 25;
+  display: flex; gap: .65rem; align-items: stretch;
+  margin: .75rem -1rem 0; padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--ground) 78%, transparent);
+}
+.wizard-nav .btn { min-height: 3.15rem; }
+.wizard-nav .nav-next { flex: 1; }
+.wizard-nav .btn[disabled] { visibility: hidden; }
+
+/* ============ 진단서 ============ */
+.report-head { background: var(--card); border-radius: var(--radius-card); padding: 1.35rem 1.25rem; }
+@media (min-width: 760px) { .report-head { padding: 1.85rem 2rem; } }
+.report-issue { margin: 0; font-size: .8rem; font-weight: 700; color: var(--accent); }
+.report-title {
+  font-family: Hahmlet, "Noto Serif CJK KR", Georgia, serif;
+  font-size: 1.65rem; line-height: 1.28; font-weight: 800; letter-spacing: -.02em;
+  margin: .3rem 0 .35rem; text-wrap: balance;
+}
+@media (min-width: 760px) { .report-title { font-size: 2.05rem; } }
+.report-lead { margin: 0; color: var(--quiet); font-size: .92rem; }
+.snapshot { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .95rem; }
+.snap-pill {
+  display: inline-flex; align-items: center; padding: .28rem .7rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 700;
+}
+.pill-empty { font-size: .84rem; color: var(--quiet); }
+
+.count-band {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem;
+  margin-top: 1.05rem;
+}
+.count-box { background: var(--fill); border-radius: var(--radius-part); padding: .7rem .4rem; text-align: center; min-width: 0; }
+.count-num { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.count-lbl { display: block; font-size: .74rem; color: var(--quiet); font-weight: 700; margin-top: .2rem; white-space: nowrap; letter-spacing: -.01em; }
+@media (max-width: 420px) { .count-lbl { font-size: .7rem; } }
+@media (max-width: 360px) { .count-box { padding: .65rem .2rem; } .count-lbl { font-size: .64rem; } }
+html.font-lg .count-box { padding: .65rem .2rem; }
+html.font-lg .count-lbl { font-size: .64rem; letter-spacing: -.02em; }
+.count-summary { margin: .85rem 0 0; font-size: .9rem; }
+.count-summary strong { font-weight: 800; }
+.report-head-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+
+.warn-banner { border-radius: var(--radius-part); padding: .8rem 1rem; margin-top: .75rem; font-size: .88rem; }
+.warn-red { background: var(--red-bg); color: var(--red-fg); }
+.warn-blue { background: var(--blue-bg); color: var(--blue-fg); }
+.warn-soft { background: var(--fill); color: var(--quiet); }
+
+.todo-card { background: var(--card); border-radius: var(--radius-card); padding: 1.1rem 1.25rem; margin-top: .75rem; }
+.todo-card h2 { margin: 0 0 .4rem; font-size: 1rem; }
+.todo-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: .9rem; }
+.todo-list li::marker { font-weight: 800; color: var(--accent); }
+
+.report-sec { margin-top: 1.65rem; scroll-margin-top: 7.5rem; }
+.sec-title { font-size: 1.12rem; font-weight: 800; margin: 0 0 .2rem; letter-spacing: -.01em; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.sec-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.65rem; padding: 0 .4rem; height: 1.5rem; border-radius: 999px; background: var(--fill-2); font-size: .8rem; }
+.sec-sub { margin: 0; font-size: .85rem; color: var(--quiet); }
+
+.prog { display: flex; flex-direction: column; }
+.prog-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+.prog-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.tag {
+  display: inline-flex; align-items: center; padding: .16rem .55rem; border-radius: 999px;
+  font-size: .73rem; font-weight: 700; line-height: 1.45; white-space: nowrap;
+}
+.tag-gov { background: var(--tag-gov-bg); color: var(--tag-gov-fg); }
+.tag-bank { background: var(--tag-bank-bg); color: var(--tag-bank-fg); }
+.tag-corp { background: var(--tag-corp-bg); color: var(--tag-corp-fg); }
+.tag-region { background: var(--tag-reg-bg); color: var(--tag-reg-fg); }
+.tag-soft { background: var(--fill); color: var(--quiet); }
+.tag-note { background: var(--amber-bg); color: var(--amber-fg); white-space: normal; }
+.tier { display: inline-flex; align-items: center; padding: .2rem .6rem; border-radius: 999px; font-size: .76rem; font-weight: 800; white-space: nowrap; }
+.tier-now { background: var(--red-bg); color: var(--red-fg); }
+.tier-prep { background: var(--blue-bg); color: var(--blue-fg); }
+.tier-ref { background: var(--gray-bg); color: var(--gray-fg); }
+
+.prog-title { margin: .45rem 0 0; font-size: 1.1rem; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.prog-sub { margin: .1rem 0 0; color: var(--quiet); font-size: .88rem; }
+.prog-date { margin: .3rem 0 0; font-size: .83rem; font-weight: 700; }
+.prog-why { margin: .55rem 0 0; background: var(--fill); border-radius: var(--radius-part); padding: .55rem .75rem; font-size: .86rem; line-height: 1.5; }
+.prog-why strong { font-weight: 800; }
+.cal-row { margin: .45rem 0 0; }
+.cal-row .checkline { padding: .25rem 0; font-size: .88rem; font-weight: 600; }
+.cal-row small { font-weight: 400; }
+.cal-disabled-note { display: block; margin-top: -.15rem; font-size: .76rem; color: var(--quiet); padding-left: 2.05rem; }
+
+table.elig { width: 100%; border-collapse: collapse; margin: .7rem 0 0; font-size: .85rem; line-height: 1.5; }
+table.elig th, table.elig td { vertical-align: top; text-align: left; padding: .38rem 0; }
+table.elig th { width: 6.4rem; padding-right: .6rem; color: var(--quiet); font-weight: 700; font-size: .8rem; }
+table.elig + table.elig { margin-top: 0; }
+
+.steps { margin-top: 1rem; }
+.steps h4, .prep-box h4, .photo-card h4 { margin: 0 0 .35rem; font-size: .92rem; font-weight: 800; }
+.steps h4 small, .prep-box h4 small, .photo-card h4 small { color: var(--quiet); font-weight: 500; }
+.steps-list { margin: 0; padding-left: 1.25rem; display: grid; gap: .3rem; font-size: .88rem; line-height: 1.5; }
+.steps-list li::marker { font-weight: 800; color: var(--accent); }
+
+.prep-box { margin-top: 1rem; background: var(--fill); border-radius: var(--radius-part); padding: .65rem .85rem; }
+.prep-box .checkline { font-size: .88rem; }
+.prep-extra { font-size: .83rem; color: var(--quiet); padding: .2rem 0 .2rem 2.05rem; }
+
+.photo-card { margin-top: 1rem; background: var(--fill); border-radius: var(--radius-part); padding: .75rem .85rem; }
+.photo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+@media (min-width: 900px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.photo-txt { min-width: 0; }
+.photo-slot {
+  display: grid; grid-template-columns: 2.8rem 1fr auto; align-items: center; gap: .55rem;
+  background: var(--card); border-radius: var(--radius-part); padding: .5rem .6rem; cursor: pointer;
+  min-height: 3.25rem; font-size: .82rem;
+}
+.photo-slot:has(input:checked) { box-shadow: inset 0 0 0 2px var(--key); }
+.photo-art { display: block; color: var(--quiet); }
+.photo-art svg { width: 100%; height: auto; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.photo-txt strong { display: block; font-size: .84rem; }
+.photo-txt small { display: block; font-size: .74rem; color: var(--quiet); line-height: 1.4; }
+
+.prog-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.prog-links .btn { background: var(--fill); }
+.prog-links .btn:hover { opacity: .9; }
+.link-note { margin: .45rem 0 0; font-size: .78rem; color: var(--quiet); }
+.prog-script { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.script-preview { width: 100%; margin: .4rem 0 0; font-size: .82rem; color: var(--quiet); background: var(--fill); border-radius: 10px; padding: .5rem .65rem; }
+
+details.prog-more { margin-top: .65rem; }
+details.prog-more:not([open]) > *:not(summary) { display: none; }
+details.prog-more > summary {
+  list-style: none; cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--accent);
+  min-height: 2.75rem; display: flex; align-items: center; gap: .35rem;
+}
+details.prog-more > summary::-webkit-details-marker { display: none; }
+details.prog-more > summary::before { content: "＋"; font-weight: 800; }
+details.prog-more[open] > summary::before { content: "－"; }
+.prog-body { margin-top: .15rem; }
+
+/* 서류 */
+.doc-item { background: var(--card); border-radius: var(--radius-card); padding: 1.1rem 1.25rem; }
+.doc-item h3 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+.doc-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+.doc-portal { margin: .45rem 0 0; font-size: .85rem; font-weight: 700; }
+.doc-tip { margin: .25rem 0 0; font-size: .85rem; color: var(--quiet); }
+.doc-item .prog-links { margin-top: .75rem; }
+.strip { margin-top: .85rem; background: var(--card); border-radius: var(--radius-card); padding: 1.1rem 1.25rem; }
+.strip h3 { margin: 0 0 .45rem; font-size: 1rem; }
+.strip-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .87rem; }
+.strip-list a { font-weight: 700; }
+.strip-note { margin: .6rem 0 0; font-size: .77rem; color: var(--quiet); }
+
+/* 캘린더 */
+.cal-card { padding: 1.15rem 1.25rem; }
+.cal-lead { margin: 0 0 .6rem; font-size: .88rem; color: var(--quiet); }
+.cal-list { display: grid; gap: .45rem; }
+.cal-item { background: var(--fill); border-radius: var(--radius-part); padding: .45rem .7rem .55rem; }
+.cal-item .checkline { padding: 0; min-height: 2.6rem; align-items: center; }
+.cal-item .checkline input[type="checkbox"] { margin-top: 0; }
+.cal-info { display: flex; flex-direction: column; }
+.cal-name { font-weight: 800; font-size: .9rem; }
+.cal-date { font-size: .78rem; color: var(--quiet); font-weight: 600; }
+.cal-date.ok { color: var(--green-fg); }
+.cal-date.soon { color: var(--amber-fg); }
+.cal-item .btn { margin-top: .1rem; }
+.cal-note { display: block; font-size: .76rem; color: var(--quiet); margin: .05rem 0 .15rem 2.05rem; line-height: 1.45; }
+.cal-upcoming { margin-top: .55rem; background: var(--fill); border-radius: var(--radius-part); padding: .5rem .75rem; }
+.cal-foot { margin: .55rem 0 0; font-size: .78rem; color: var(--quiet); text-align: center; }
+
+/* 공유·저장 */
+.action-strip { background: var(--card); border-radius: var(--radius-card); padding: 1.25rem; }
+.memo-include { margin-top: .3rem; }
+.action-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-top: .65rem; }
+@media (min-width: 640px) { .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.action-note { margin: .65rem 0 0; font-size: .78rem; color: var(--quiet); }
+
+/* 도감 */
+.catalog-head h1 { margin: 0; font-family: Hahmlet, "Noto Serif CJK KR", Georgia, serif; font-size: 1.5rem; }
+.catalog-head p { margin: .15rem 0 .8rem; color: var(--quiet); font-size: .85rem; }
+.search-wrap { display: block; }
+.search-input {
+  width: 100%; background: var(--fill); border: 0; border-radius: var(--radius-part);
+  min-height: 3rem; padding: .65rem .9rem; font: inherit; font-size: .95rem; color: var(--text);
+}
+.search-input::placeholder { color: var(--faint); }
+.search-input:focus { outline: none; box-shadow: 0 0 0 2px var(--key); }
+.cat-filters { margin-top: .7rem; }
+.cat-filters .chip { font-size: .84rem; padding: .45rem .85rem; min-height: 2.6rem; }
+.cat-empty { text-align: center; padding: 2rem 1rem; color: var(--quiet); }
+.cat-docs-head { margin: 1.5rem 0 0; }
+
+/* 푸터 */
+.legal { margin-top: 1.75rem; padding: 0 .25rem; color: var(--quiet); font-size: .76rem; line-height: 1.6; }
+.legal p { margin: 0 0 .35rem; }
+.legal a { color: var(--quiet); }
+
+/* ============ 모달·시트 ============ */
+.modal, .sheet-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgb(0 0 0 / .45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.modal-card, .sheet {
+  width: 100%; max-width: 27rem; background: var(--card); border-radius: var(--radius-card);
+  padding: 1.4rem 1.25rem 1.25rem; box-shadow: var(--shadow-sheet);
+  max-height: calc(100dvh - 2rem); overflow-y: auto;
+}
+.modal-card h2, .sheet h2 { margin: 0 0 .45rem; font-size: 1.28rem; font-weight: 800; letter-spacing: -.01em; }
+.pm-lead { margin: 0; font-size: .95rem; line-height: 1.55; }
+.pm-lead strong { font-weight: 800; }
+.pm-warn { color: var(--red-fg); font-weight: 700; font-size: .86rem; }
+.pm-options { display: grid; gap: .55rem; margin-top: 1.05rem; }
+.pm-opt {
+  appearance: none; border: 0; text-align: left; font: inherit; cursor: pointer;
+  background: var(--fill); color: var(--text); border-radius: var(--radius-part);
+  padding: .8rem .9rem; min-height: 4rem; display: flex; flex-direction: column; gap: .15rem;
+  transition: transform .12s ease-out, opacity .15s ease-out;
+}
+.pm-opt:active { transform: scale(.98); }
+.pm-opt-key { background: var(--key); color: var(--on-key); }
+.pm-opt-title { font-weight: 800; font-size: .98rem; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.pm-opt-desc { font-size: .8rem; opacity: .85; line-height: 1.45; }
+.pm-rec {
+  font-size: .7rem; font-weight: 800; padding: .1rem .45rem; border-radius: 999px;
+  background: rgb(128 128 128 / .35); color: inherit;
+}
+.pm-note { margin: .85rem 0 0; font-size: .76rem; color: var(--quiet); line-height: 1.5; }
+.pm-existing { margin: .5rem 0 0; font-size: .78rem; font-weight: 700; color: var(--amber-fg); background: var(--amber-bg); border-radius: 10px; padding: .45rem .6rem; }
+
+.sheet p { margin: 0 0 .8rem; font-size: .9rem; color: var(--quiet); }
+.sheet-actions { display: flex; gap: .5rem; margin-top: .9rem; }
+.sheet-actions .btn { flex: 1; }
+.sheet textarea {
+  width: 100%; background: var(--fill); border: 0; border-radius: var(--radius-part);
+  padding: .75rem; font: inherit; font-size: .84rem; line-height: 1.55; resize: vertical; color: var(--text);
+}
+.ts-hint { font-size: .8rem !important; }
+
+/* 토스트 */
+.toast {
+  position: fixed; left: 50%; bottom: calc(5rem + env(safe-area-inset-bottom));
+  transform: translate(-50%, .6rem); opacity: 0; pointer-events: none;
+  background: var(--key); color: var(--on-key); font-size: .86rem; font-weight: 600;
+  padding: .7rem 1.05rem; border-radius: 999px; z-index: 100; text-align: center;
+  max-width: calc(100vw - 2rem); box-shadow: var(--shadow-sheet);
+  transition: opacity .18s ease-out, transform .18s ease-out; line-height: 1.45;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ 인쇄 ============ */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html { font-size: 10.5pt !important; background: #fff !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .topbar, .tabs-row, .web-doc-link, .wizard-head, .wizard-nav, .no-print, .toast, .modal, .sheet-backdrop, .report-head-actions, .cal-row, .cal-upcoming { display: none !important; }
+  .app { max-width: none; padding: 0; }
+  #wizardView, #viewCatalog { display: none !important; }
+  #reportView { display: block !important; }
+  .card, .prog, .report-head, .todo-card, .action-strip, .doc-item, .strip {
+    background: #fff !important; border: 1px solid #bbb !important; box-shadow: none !important;
+    break-inside: avoid; padding: 10px 12px; border-radius: 6px;
+  }
+  .grid-cards { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+  .prog-why, .prep-box, .photo-card, .cal-item, .count-box, .memo-match { background: #f4f4f4 !important; }
+  table.elig th, table.elig td, .prog-sub, .sec-sub, .legal, .quiet { color: #333 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  .tag { border: 1px solid #ccc; background: #fff !important; color: #000 !important; }
+  details.prog-more { display: block; }
+  .action-strip { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="brand-name">스테이랩 매거진</span>
+        <span class="brand-issue">2027년 1월호</span>
+      </div>
+      <button type="button" class="pill" id="fontBtn" data-action="font-toggle" aria-pressed="false">가+ 큰 글씨</button>
+    </div>
+    <div class="topbar-row">
+      <button type="button" class="pill pill-mode" id="modePill" data-action="mode-toggle" aria-label="보안 저장 모드 바꾸기">🔒 바로 삭제 중</button>
+      <button type="button" class="pill pill-wipe" data-action="wipe-open">🧹 지우기</button>
+    </div>
+  </div>
+</header>
+
+<main class="app" id="app">
+  <div class="tabs-row">
+    <div class="tabs" role="tablist" aria-label="화면 선택">
+      <button type="button" class="tab" role="tab" id="tabCards" data-action="tab-cards" data-tab="cards" aria-selected="true" aria-controls="viewCards">🧭 카드 진단</button>
+      <button type="button" class="tab" role="tab" id="tabCatalog" data-action="tab-catalog" data-tab="catalog" aria-selected="false" aria-controls="viewCatalog">📚 전체 도감</button>
+    </div>
+  </div>
+  <p class="web-doc-link no-print"><a href="./grants/">📚 전체 도감(웹 문서) 크게 보기 →</a></p>
+
+  <section id="viewCards" aria-labelledby="tabCards">
+    <div id="wizardView"></div>
+    <div id="reportView" hidden></div>
+  </section>
+
+  <section id="viewCatalog" aria-labelledby="tabCatalog" hidden></section>
+
+  <footer class="legal">
+    <p>정책 기준일 2026-12-28 · 본 진단서는 참고용 자가점검 자료이며 법률·세무·회계 자문이 아닙니다. 실제 자격·금액·마감은 공고문·은행에서 반드시 확인하세요.</p>
+    <p>※ 2026-12-28 기준 참고용 정보입니다. 실제 공고문·공식 약관과 반드시 대조하세요. · 오류 제보: stay.management.lab@gmail.com · 최종 확인일: 2026-12-28 · 제외·종료 사업 미수록</p>
+  </footer>
+</main>
+
+<!-- 첫 화면 보안 안내 모달 -->
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-card">
+    <h2 id="pmTitle">🔒 안심 이용 안내</h2>
+    <p class="pm-lead">입력하신 내용은 <strong>외부 서버나 제3자에게 전혀 전송되지 않습니다.</strong><br><span class="pm-warn">(개인정보·사업자번호·계좌번호는 적지 마세요.)</span></p>
+    <div class="pm-options">
+      <button type="button" class="pm-opt pm-opt-key" data-action="mode-wipe" id="pmWipe">
+        <span class="pm-opt-title">🧹 확인 후 바로 삭제로 시작 <span class="pm-rec">권장</span></span>
+        <span class="pm-opt-desc">창을 닫거나 새로고침하면 입력한 내용이 즉시 사라져요. 기기에 저장하지 않아요.</span>
+      </button>
+      <button type="button" class="pm-opt" data-action="mode-save" id="pmSave">
+        <span class="pm-opt-title">💾 저장하며 시작하기</span>
+        <span class="pm-opt-desc">다음에 다시 열어도 이어서 볼 수 있어요. 언제든 🧹 지우기 버튼으로 모두 삭제할 수 있어요.</span>
+      </button>
+    </div>
+    <p class="pm-note">공개 웹에서는 이 기기에만 저장되며, 피클 미니앱 안에서는 본인 계정 기기끼리 동기화됩니다.</p>
+    <p class="pm-existing" id="pmExisting" hidden>💾 이전에 저장해 둔 내용이 있어요. ‘바로 삭제로 시작’을 고르면 함께 지워져요.</p>
+  </div>
+</div>
+
+<!-- 지우기 확인 시트 -->
+<div class="sheet-backdrop" id="confirmSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+    <h2 id="csTitle">모든 입력을 지울까요?</h2>
+    <p id="csDesc">진단 카드 답변·이력 메모·캘린더 선택·저장된 내용까지 전부 지워져요. 되돌릴 수 없어요.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-action="confirm-cancel">취소</button>
+      <button type="button" class="btn btn-danger" data-action="confirm-wipe">🧹 모두 지우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 복사 대체 시트 -->
+<div class="sheet-backdrop" id="textSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+    <h2 id="tsTitle">복사할 내용</h2>
+    <p class="ts-hint">자동 복사가 안 됐어요. 아래 내용을 길게 눌러 전체 선택·복사해 주세요.</p>
+    <textarea id="tsText" readonly rows="10" aria-label="복사할 내용"></textarea>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-primary" data-action="text-close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   스테이랩 매거진 · 2027년 1월호
+   100% self-contained. 외부 CDN·네트워크 요청 없음.
+   ============================================================ */
+
+/* ---------- 상수 ---------- */
+var PREFIX = 'slm_v1_';
+var CAT_LABEL = { gov: '정부·중기부', bank: '은행권', corp: '한전·기업', region: '지역(경남·창원)' };
+
+var REGION_OPTS = [
+  { id: 'gng', label: '경남·창원' },
+  { id: 'busan_gn', label: '부산·울산·경남 기타' },
+  { id: 'other', label: '그 외 전국' }
+];
+var BIZ_OPTS = [
+  { id: 'sole', label: '개인사업자(일반·간이)' },
+  { id: 'pre', label: '예비창업·기타' }
+];
+var YEAR_OPTS = [
+  { id: 'lt1', label: '1년 미만' },
+  { id: '1to7', label: '1~7년' },
+  { id: '7plus', label: '7년 이상' }
+];
+var AGE_OPTS = [
+  { id: 'young', label: '만 17~39세' },
+  { id: 'over40', label: '만 40세 이상' }
+];
+var LOAN_OPTS = [
+  { id: 'none', label: '대출 없음' },
+  { id: 'high', label: '연 5~6%↑ 고금리 대출' },
+  { id: 'repay', label: '상환·연체 걱정' }
+];
+var CREDIT_OPTS = [
+  { id: 'none', label: '특이사항 없음' },
+  { id: 'low', label: '저신용·신용취약' },
+  { id: 'taxdue', label: '국세·지방세 체납·연체 있음' }
+];
+var INDUSTRY_OPTS = [
+  { id: 'chicken', label: '치킨·외식' },
+  { id: 'cafe', label: '카페·디저트' },
+  { id: 'retail', label: '소매·편의' },
+  { id: 'beauty', label: '미용·서비스' },
+  { id: 'etc', label: '제조·기타' }
+];
+var CONCERNS = [
+  { id: 'interest', label: '고금리 이자 줄이기' },
+  { id: 'operating', label: '운영자금·임차료' },
+  { id: 'hvac', label: '냉난방기·냉장고 교체' },
+  { id: 'insurance', label: '4대보험·고정비' },
+  { id: 'health', label: '건강·휴업 안전망' },
+  { id: 'online', label: '온라인 판로·홍보' }
+];
+var LABELS = {
+  region: REGION_OPTS, bizType: BIZ_OPTS, years: YEAR_OPTS, age: AGE_OPTS,
+  loan: LOAN_OPTS, credit: CREDIT_OPTS, industry: INDUSTRY_OPTS, concerns: CONCERNS
+};
+var STEP_NAMES = ['지역 & 사업자', '업력 & 연령', '지금 급한 고민', '대출·신용·체납', '내 가게 이력 메모', '갖고 있는 서류'];
+var TIER_LABEL = { now: '🔴 지금 바로', prep: '🔵 미리 준비', ref: '⚪ 참고' };
+var TIER_ORDER = { now: 0, prep: 1, ref: 2 };
+
+var DOCS = [
+  {
+    id: 'bizreg', name: '사업자등록증명', portal: '국세청 홈택스', badges: ['무료', '온라인', '모바일'],
+    links: [{ label: '홈택스 열기', url: 'https://hometax.go.kr' }],
+    tip: '홈택스 → 민원증명 → 사업자등록증명. 사업자번호만 있으면 바로 발급돼요.'
+  },
+  {
+    id: 'sme', name: '중소기업확인서(소상공인)', portal: '중소벤처기업확인센터', badges: ['무료', '온라인'],
+    links: [{ label: 'sminfo.mss.go.kr 열기', url: 'https://sminfo.mss.go.kr' }],
+    tip: '온라인 신청 후 심사·발급 — 즉시 발급은 아니니 미리 신청해 두세요.'
+  },
+  {
+    id: 'vat', name: '부가가치세 과세표준증명', portal: '국세청 홈택스', badges: ['무료', '온라인', '모바일'],
+    links: [{ label: '홈택스 열기', url: 'https://hometax.go.kr' }],
+    tip: '홈택스 → 민원증명 → 부가가치세 과세표준증명. 최근 연도 기준으로 발급돼요.'
+  },
+  {
+    id: 'taxclear', name: '납세증명서(국세·지방세)', portal: '홈택스 · 위택스', badges: ['무료', '온라인'],
+    links: [{ label: '홈택스(국세)', url: 'https://hometax.go.kr' }, { label: '위택스(지방세)', url: 'https://www.wetax.go.kr' }],
+    tip: '국세는 홈택스, 지방세는 위택스에서 각각 발급 — 제출처가 요구하는 쪽을 확인하세요.'
+  },
+  {
+    id: 'ins4', name: '건강보험·4대보험 가입내역', portal: '국민건강보험공단', badges: ['무료', '온라인', '전화'],
+    links: [{ label: '4insure.or.kr 열기', url: 'https://www.4insure.or.kr' }],
+    tip: '4insure.or.kr(The건강보험)에서 발급 — 가입내역·납부확인서 중 요구 서류를 확인하세요.'
+  }
+];
+var DOC_BY_ID = {};
+DOCS.forEach(function (d) { DOC_BY_ID[d.id] = d; });
+
+/* ---------- 지원사업 14개 (2027년 1월호 · 2026-12-28 확인) ---------- */
+var PROGRAMS = [
+  {
+    id: 'soc-ins', cat: 'gov',
+    title: '중기부 2027 사회보험료 지원',
+    sub: '고용·산재보험료 50~80%, 최대 5년',
+    dateLabel: '2026-12-30 첫 순차 공고 오픈 예정',
+    dateType: 'confirmed',
+    badge: '세부 공고 전년도 기준 · 갱신 예정',
+    links: [
+      { label: '소상공인24 (sbiz24.kr)', url: 'https://sbiz24.kr' },
+      { label: '연합뉴스 보도 근거', url: 'https://www.yna.co.kr/view/AKR20261228061800030' }
+    ],
+    table: {
+      form: '지원(보험료 보조) — 고용·산재보험료 50~80%, 최대 5년',
+      credit: '체납·연체 시 제한 가능 — 공고문 확인 필수',
+      age: '소상공인 대상 — 업력·근로자 수 세부 기준 공고문 확인 필수',
+      scale: '상시근로자 규모 기준 공고문 확인 필수 (세부 공고 전년도 기준·갱신 예정)',
+      exclude: '세부 제외 업종·결격 사유 공고문 확인 필수',
+      hidden: '지원 단계별 요건·중복 수혜 제한 여부 공고문 확인'
+    },
+    steps: [
+      '2026-12-30부터 소상공인24(sbiz24.kr)에서 2027 사회보험료 지원 공고 확인',
+      '사업자등록증명·4대보험 가입내역 미리 발급 (무료)',
+      '공고문의 신청 기간·경로로 온라인 신청',
+      '선정 결과 확인 후 보험료 납부·지원금 반영 확인'
+    ],
+    docIds: ['bizreg', 'ins4', 'sme', 'taxclear'],
+    keywords: ['사회보험', '4대보험', '고용보험', '산재', '직원', '알바', '인건비', '보험료']
+  },
+  {
+    id: 'policy-fund', cat: 'gov',
+    title: '중기부 2027 소상공인 정책자금 (4조 5,500억)',
+    sub: '일반경영안정자금 2%p 이차보전(최대 1억) · 신용취약자금 1조(1%p 인하) · 대환 4,000억',
+    dateLabel: '2027년 접수 일정 sbiz24.kr 확인',
+    dateType: 'none',
+    links: [
+      { label: '소상공인24 (sbiz24.kr)', url: 'https://sbiz24.kr' },
+      { label: '이투데이 보도 근거', url: 'https://www.etoday.co.kr/news/view/2665634' }
+    ],
+    table: {
+      form: '정책자금 대출·이차보전 — 일반경영안정자금 2%p 이차보전(최대 1억), 신용취약자금 1조(1%p 인하), 대환 4,000억',
+      credit: '신용취약자금은 저신용 대상 별도 — 신용점수 컷·연체 기준 공고문·은행 확인 필수',
+      age: '소상공인 — 업력·연령 세부 기준 공고문 확인 필수',
+      scale: '일반경영안정자금 이차보전 최대 1억 / 매출·규모 기준 공고문 확인 필수',
+      exclude: '제외 업종·결격 사유 공고문 확인 필수',
+      hidden: '보증료·중도상환수수료·이자 부담, 타 정책자금 중복 제한 여부 은행·공고문 확인 필수'
+    },
+    steps: [
+      'sbiz24.kr에서 2027 소상공인 정책자금 공고·접수 일정 확인',
+      '일반경영안정자금(2%p 이차보전)·신용취약자금·대환 중 해당 상품 고르기',
+      '사업자등록증명·중소기업확인서·과세표준증명·납세증명서 준비',
+      '취급 은행에 신청·자격 확인 후 대출 실행'
+    ],
+    docIds: ['bizreg', 'sme', 'vat', 'taxclear'],
+    keywords: ['정책자금', '이차보전', '대환', '저금리', '운영자금', '시설자금', '2%p', '1억']
+  },
+  {
+    id: 'health-care', cat: 'gov',
+    title: '중기부 신설: 건강돌봄 지원',
+    sub: '검진 시 최대 10만 원 — 2027년 신설 사업',
+    dateLabel: '2027년 신설 — 세부 공고 확인',
+    dateType: 'none',
+    links: [
+      { label: '소상공인24 (sbiz24.kr)', url: 'https://sbiz24.kr' },
+      { label: '기업마당 (bizinfo.go.kr)', url: 'https://www.bizinfo.go.kr' },
+      { label: '이투데이 보도 근거', url: 'https://www.etoday.co.kr/news/view/2665634' }
+    ],
+    table: {
+      form: '지원(검진 비용 지원) — 검진 시 최대 10만 원',
+      credit: '공고문 확인 필수',
+      age: '공고문 확인 필수',
+      scale: '검진 시 최대 10만 원 — 세부 기준 공고문 확인 필수',
+      exclude: '공고문 확인 필수',
+      hidden: '신설 사업 — 시행 시기·신청 방법 공고문 확인 필수'
+    },
+    steps: [
+      '2027년 중기부 신설 「건강돌봄 지원」 공고 확인 (sbiz24.kr·bizinfo.go.kr)',
+      '지원 대상 검진 항목·금액 확인',
+      '사업자등록증명 준비 후 공고 경로로 신청',
+      '검진 후 지원금·바우처 수령 확인'
+    ],
+    docIds: ['bizreg'],
+    keywords: ['건강', '검진', '병원', '건강검진', '휴업', '아프', '돌봄']
+  },
+  {
+    id: 'delivery-app', cat: 'gov',
+    title: '중기부 신설: 상생배달앱 지원',
+    sub: '배달앱 수수료·판로 부담 줄이는 신설 지원',
+    dateLabel: '2027년 신설 — 세부 공고 확인',
+    dateType: 'none',
+    links: [
+      { label: '소상공인24 (sbiz24.kr)', url: 'https://sbiz24.kr' },
+      { label: '기업마당 (bizinfo.go.kr)', url: 'https://www.bizinfo.go.kr' },
+      { label: '이투데이 보도 근거', url: 'https://www.etoday.co.kr/news/view/2665634' }
+    ],
+    table: {
+      form: '지원(판로·수수료 지원) — 상생배달앱 지원',
+      credit: '공고문 확인 필수',
+      age: '공고문 확인 필수',
+      scale: '세부 지원 한도 공고문 확인 필수',
+      exclude: '배달앱 관련 세부 조건 공고문 확인 필수',
+      hidden: '신설 사업 — 지원 방식·참여 배달앱 공고문 확인 필수'
+    },
+    steps: [
+      '2027년 「상생배달앱 지원」 공고 확인 (sbiz24.kr·bizinfo.go.kr)',
+      '참여 가능한 상생배달앱·지원 내용 확인',
+      '사업자등록증명 준비 후 신청',
+      '입점·지원금 반영 확인'
+    ],
+    docIds: ['bizreg'],
+    keywords: ['배달', '배민', '배달앱', '쿠팡이츠', '요기요', '온라인', '홍보', '플랫폼', '입점']
+  },
+  {
+    id: 'youth-ins', cat: 'gov',
+    title: '중기부 신설: 청년창업 안심보험',
+    sub: '청년 창업자를 위한 안심보험 — 2027년 신설',
+    dateLabel: '2027년 신설 — 세부 공고 확인',
+    dateType: 'none',
+    links: [
+      { label: '소상공인24 (sbiz24.kr)', url: 'https://sbiz24.kr' },
+      { label: '기업마당 (bizinfo.go.kr)', url: 'https://www.bizinfo.go.kr' },
+      { label: '이투데이 보도 근거', url: 'https://www.etoday.co.kr/news/view/2665634' }
+    ],
+    table: {
+      form: '보험(안심보험) — 청년창업 안심보험',
+      credit: '공고문 확인 필수',
+      age: '청년창업 대상 — 세부 연령 기준 공고문 확인 필수',
+      scale: '보험료·보장 내용 공고문 확인 필수',
+      exclude: '공고문 확인 필수',
+      hidden: '신설 사업 — 가입 조건·보험료 부담 공고문 확인 필수'
+    },
+    steps: [
+      '2027년 「청년창업 안심보험」 공고 확인 (sbiz24.kr·bizinfo.go.kr)',
+      '대상 연령·업력 조건 확인',
+      '사업자등록증명 준비 후 신청',
+      '가입·보장 내용 확인'
+    ],
+    docIds: ['bizreg'],
+    keywords: ['청년', '창업', '안심보험', '보험']
+  },
+  {
+    id: 'shinhan', cat: 'bank',
+    title: '신한은행 고금리 대출 이자환급·원금감면',
+    sub: '연 6% 이상 고금리 대출 — 최대 4%p 이자환급(12/15 확대) · 원금감면',
+    dateLabel: '12/15 확대 시행 — 은행 문의',
+    dateType: 'none',
+    links: [{ label: '4th 기사 근거', url: 'https://www.4th.kr/news/articleView.html?idxno=2124194' }],
+    table: {
+      form: '이자환급·원금감면 (은행권 상생금융) — 연 6%↑ 최대 4%p 이자환급',
+      credit: '연체·체납 시 대상 제외 가능 — 은행 확인 필수',
+      age: '개인사업자·소상공인 — 업력·연령 세부 기준 은행 확인 필수',
+      scale: '세부 매출·대출 한도 은행 확인 필수',
+      exclude: '은행·상품별 제외 조건 확인 필수',
+      hidden: '원금감면 시 신용·세무 처리, 중도상환수수료 은행 확인 필수'
+    },
+    steps: [
+      '신한은행 앱·영업점에서 상생금융 이자환급·원금감면 안내 확인',
+      '내 대출 금리가 연 6% 이상인지 확인',
+      '은행 콜센터·영업점에 대상 조회 요청 (아래 문의 멘트 복사)',
+      '대상이면 서류 제출·환급·감면 반영 확인'
+    ],
+    docIds: ['bizreg'],
+    extraDocs: ['기존 대출 약정서·거래내역 (은행에서 확인)'],
+    script: '안녕하세요, 개인사업자 상생금융 이자환급·원금감면 대상인지 조회 부탁드립니다. 연 6% 이상 고금리 대출 기준으로 확인해 주세요.',
+    keywords: ['신한', '신한은행', '고금리', '이자환급', '원금감면', '6%', '4%p']
+  },
+  {
+    id: 'kbnhnh', cat: 'bank',
+    title: 'KB국민·NH농협은행 이자환급·원금상환',
+    sub: '연 5% 이상 대출 — KB 최대 4%p / NH 최대 3%p 이자환급·원금상환',
+    dateLabel: '은행별 시행 — 은행 문의',
+    dateType: 'none',
+    links: [{ label: '4th 기사 근거', url: 'https://www.4th.kr/news/articleView.html?idxno=2124194' }],
+    table: {
+      form: '이자환급·원금상환 (은행권 상생금융) — 연 5%↑ KB 최대 4%p / NH 최대 3%p',
+      credit: '연체·체납 시 대상 제외 가능 — 은행 확인 필수',
+      age: '개인사업자·소상공인 — 세부 기준 은행 확인 필수',
+      scale: '세부 매출·대출 한도 은행 확인 필수',
+      exclude: '은행·상품별 제외 조건 확인 필수',
+      hidden: '원금상환·이자환급 방식, 중도상환수수료 은행 확인 필수'
+    },
+    steps: [
+      '거래 은행(KB국민·NH농협) 앱·영업점에서 상생금융 안내 확인',
+      '내 대출 금리가 연 5% 이상인지 확인',
+      '은행에 대상 조회 요청 (아래 문의 멘트 복사)',
+      '대상이면 서류 제출·환급·상환 반영 확인'
+    ],
+    docIds: ['bizreg'],
+    extraDocs: ['기존 대출 약정서·거래내역 (은행에서 확인)'],
+    script: '안녕하세요, 개인사업자 상생금융 이자환급·원금상환 대상인지 조회 부탁드립니다. 연 5% 이상 대출 기준으로 확인해 주세요.',
+    keywords: ['KB', '국민은행', 'NH', '농협', '5%', '원금상환', '이자환급']
+  },
+  {
+    id: 'woori-rent', cat: 'bank',
+    title: '우리은행 임차사업장 운영자금',
+    sub: '430억 한도 · 최대 5,000만 원 · 90% 보증 · 5년',
+    dateLabel: '한도 소진 시 종료 — 우리은행 문의',
+    dateType: 'none',
+    links: [{ label: '4th 기사 근거', url: 'https://www.4th.kr/news/articleView.html?idxno=2124194' }],
+    table: {
+      form: '보증서 대출 — 430억, 최대 5,000만 원, 90% 보증, 5년',
+      credit: '보증심사·은행 심사 필수 — 세부 기준 은행 확인',
+      age: '월세 임차사업장 운영 개인사업자·소상공인 — 세부 기준 은행 확인 필수',
+      scale: '최대 5,000만 원, 총 430억 한도 소진 시 종료',
+      exclude: '월세 임차사업장 전용 — 자가 매장 제외',
+      hidden: '보증료(90% 보증)·중도상환수수료·5년 상환 부담 은행 확인 필수'
+    },
+    steps: [
+      '우리은행에 임차사업장 운영자금(430억·최대 5,000만 원) 접수 여부 확인',
+      '임대차계약서·사업자등록증명 준비',
+      '보증기관·은행 심사 신청 (90% 보증)',
+      '한도·금리·상환 조건 확인 후 실행'
+    ],
+    docIds: ['bizreg', 'vat', 'taxclear'],
+    extraDocs: ['임대차계약서'],
+    script: '안녕하세요, 월세 임차사업장 운영자금 대출(최대 5,000만 원, 90% 보증) 신청 가능한지 여쭙고 싶습니다.',
+    keywords: ['우리은행', '임차', '월세', '임대', '운영자금', '5000만', '5천만', '430억']
+  },
+  {
+    id: '119plus', cat: 'bank',
+    title: '카카오뱅크·우리은행 「소상공인 119+」',
+    sub: '연체 예방 · 만기연장 · 장기분할 대환 · 금리 감면',
+    dateLabel: '상시 상담 — 카카오뱅크·우리은행',
+    dateType: 'none',
+    links: [{ label: '4th 기사 근거', url: 'https://www.4th.kr/news/articleView.html?idxno=2125001' }],
+    table: {
+      form: '대환·만기연장·금리감면 (금융 지원) — 연체 예방·만기연장·장기분할 대환·금리 감면',
+      credit: '연체 우려·저신용 상담 — 은행 심사 필수',
+      age: '소상공인 — 세부 기준 은행 확인 필수',
+      scale: '세부 한도 은행 확인 필수 (카카오뱅크·우리은행)',
+      exclude: '은행 심사 기준 확인 필수',
+      hidden: '중도상환수수료·기존 대출 조건 은행 확인 필수'
+    },
+    steps: [
+      '카카오뱅크·우리은행 소상공인 119+ 안내 확인',
+      '내 대출의 만기·금리·연체 여부 정리',
+      '은행에 119+ 상담 요청 (아래 문의 멘트 복사)',
+      '만기연장·장기분할 대환·금리 감면 조건 확인'
+    ],
+    docIds: ['bizreg'],
+    extraDocs: ['기존 대출 내역 (은행에서 확인)'],
+    script: '안녕하세요, 소상공인 119+ 연체 예방·만기연장·장기분할 대환·금리 감면 상담 가능한지 문의드립니다.',
+    keywords: ['119+', '119', '카카오뱅크', '연체', '만기연장', '분할', '대환', '금리감면', '상환']
+  },
+  {
+    id: 'youth-ladder', cat: 'bank',
+    title: 'BNK경남은행 등 「청년희망사다리」',
+    sub: '만 17~39세 · 창업 7년 이내 — 담보·보증료 없이 연 3%대, 최대 3억 원',
+    dateLabel: '은행 상시 — BNK경남은행 등',
+    dateType: 'none',
+    links: [{ label: '아시아투데이 보도 근거', url: 'https://www.asiatoday.co.kr/kn/view.php?key=20261203010001445' }],
+    table: {
+      form: '보증서 대출(담보·보증료 없음) — 연 3%대, 최대 3억 원',
+      credit: '은행·보증 심사 — 세부 기준 은행 확인 필수',
+      age: '만 17~39세 · 창업 7년 이내',
+      scale: '최대 3억 원 — 세부 한도 은행 확인',
+      exclude: '만 40세 이상 · 창업 7년 초과 제외',
+      hidden: '연 3%대 금리(변동 가능)·중도상환수수료 은행 확인 필수'
+    },
+    steps: [
+      'BNK경남은행 등 취급 은행에 청년희망사다리 안내 확인',
+      '만 17~39세·창업 7년 이내 조건 확인',
+      '사업자등록증명·신분증 준비',
+      '은행에 신청·심사 (담보·보증료 없음)'
+    ],
+    docIds: ['bizreg'],
+    extraDocs: ['신분증'],
+    script: '안녕하세요, 청년희망사다리(만 17~39세·창업 7년 이내) 대출 가능한지 여쭙고 싶습니다.',
+    keywords: ['청년', '사다리', '희망사다리', '3%', '3억', '창업 7년', '보증료']
+  },
+  {
+    id: 'kepco', cat: 'corp',
+    title: '한전 「소상공인 고효율기기 지원」',
+    sub: '2027 예산 440억 · 2월 초 공고 예상 · 1등급 40%, 최대 480만 원 (냉동고·중고·렌탈 제외)',
+    dateLabel: '2월 초 공고 예상 (확정 전)',
+    dateType: 'upcoming',
+    links: [
+      { label: '한전 en-ter.kr', url: 'https://en-ter.co.kr/ac/main/main.do' },
+      { label: '📞 한전 고객센터 1551-1212', url: 'tel:15511212', tel: true }
+    ],
+    table: {
+      form: '환급(지원금) — 1등급 제품 구매가 40%, 최대 480만 원 · 2027 예산 440억',
+      credit: '공고문 확인 필수',
+      age: '소상공인 — 세부 기준 공고문 확인 필수',
+      scale: '1인당 최대 480만 원, 예산 440억 소진 시 마감',
+      exclude: '냉동고·중고·렌탈 제품 제외, 1등급 외 제외',
+      hidden: '설치비·철거비 지원 여부, 예산 소진 시 조기 마감 — 공고문 확인 필수'
+    },
+    steps: [
+      '2월 초 예정인 한전 공고를 한전 홈페이지(en-ter.kr)·1551-1212에서 확인',
+      '1등급 제품 구매 전 사진 3컷(라벨·명판·설치 전경) 미리 촬영',
+      '공고 후 신청 (제품·영수증·사진 첨부)',
+      '심사 후 40%(최대 480만 원) 환급 확인'
+    ],
+    docIds: ['bizreg'],
+    extraDocs: ['1등급 라벨·명판(제조번호)·설치 전경 사진 (3컷)'],
+    photo: true,
+    keywords: ['한전', '냉장고', '냉난방', '에어컨', '고효율', '1등급', '40%', '480', '냉동고', '교체', '노후', '전기', '히터', '냉풍기']
+  },
+  {
+    id: 'kakao-pay', cat: 'corp',
+    title: '카카오페이×함께일하는재단 「오래오래 함께가게」',
+    sub: '2027년 2~4월 100개사 모집 예정',
+    dateLabel: '2~4월 모집 예정 (확정 전)',
+    dateType: 'upcoming',
+    links: [],
+    linkNote: '공식 공고 전 — 함께일하는재단·카카오페이 공지 채널에서 모집 공고를 확인하세요.',
+    table: {
+      form: '지원·캠페인(재단·기업 상생) — 2027년 2~4월 100개사 모집 예정',
+      credit: '공고문 확인 필수',
+      age: '공고문 확인 필수',
+      scale: '100개사 선정 예정 — 세부 지원 내용 공고문 확인',
+      exclude: '공고문 확인 필수',
+      hidden: '확정 전 일정 — 지원 내용·의무 사항 공고문 확인 필수'
+    },
+    steps: [
+      '함께일하는재단·카카오페이 공지 채널 확인 (2~4월 모집 예정)',
+      '내 가게 스토리·매출 자료 정리',
+      '모집 공고 후 사업자등록증명과 함께 신청',
+      '선정 시 지원 내용 확인'
+    ],
+    docIds: ['bizreg'],
+    keywords: ['카카오', '카카오페이', '오래오래', '함께가게', '노포', '100개사', '오래된']
+  },
+  {
+    id: 'gyeongnam-ins', cat: 'region',
+    title: '경상남도 소상공인 상생보험',
+    sub: '민생회복대출 안심보험 — 2026-12-24 ~ 2027-03-31 모집',
+    dateLabel: '2026-12-24 ~ 2027-03-31',
+    dateType: 'confirmed',
+    links: [{ label: '경남신용보증재단 공고 (giba.or.kr)', url: 'https://www.giba.or.kr/fe/bizinfo/bizannounce/NR_view.do?bbsCd=11&bizAnnoSeq=922' }],
+    table: {
+      form: '보험(안심보험) — 민생회복대출 안심보험',
+      credit: '공고문 확인 필수',
+      age: '경상남도 소상공인 — 세부 기준 공고문 확인 필수',
+      scale: '보장·보험료 기준 공고문 확인 필수',
+      exclude: '경상남도 외 지역 제외 — 세부 조건 공고문 확인 필수',
+      hidden: '안심보험 가입 조건·대출 연계 여부 공고문 확인 필수'
+    },
+    steps: [
+      '경남신용보증재단 공고(giba.or.kr)에서 상생보험 내용 확인',
+      '대상 대출·가입 조건 확인',
+      '사업자등록증명 준비 후 신청',
+      '2027-03-31 마감 전 접수 완료 확인'
+    ],
+    docIds: ['bizreg'],
+    keywords: ['경남', '상생보험', '안심보험', '민생회복', '창원']
+  },
+  {
+    id: 'changwon-nubizone', cat: 'region',
+    title: '창원 모바일 누비전 특별판매',
+    sub: '소비자 10% 할인 · 가맹점 수수료 0% · 소진 시 종료',
+    dateLabel: '소진 시 종료 — 창원시 확인',
+    dateType: 'none',
+    links: [{ label: '창원시 (changwon.go.kr)', url: 'https://www.changwon.go.kr' }],
+    table: {
+      form: '지원(할인·수수료 지원) — 소비자 10% 할인, 가맹점 수수료 0%',
+      credit: '공고문 확인 필수',
+      age: '창원시 소재 가맹점 — 세부 기준 공고문 확인 필수',
+      scale: '특별판매 예산 소진 시 종료',
+      exclude: '창원시 외 지역 제외',
+      hidden: '소진 시 조기 종료 — 가맹점 등록 조건 창원시 확인'
+    },
+    steps: [
+      '창원시 누비전 안내에서 특별판매·가맹점 등록 확인',
+      '가맹점 등록 서류(사업자등록증명 등) 확인',
+      '창원시 안내 경로로 가맹점 등록',
+      '소진 전 판매·정산 확인'
+    ],
+    docIds: ['bizreg'],
+    keywords: ['창원', '누비전', '모바일', '특별판매', '10%', '수수료 0', '가맹점']
+  }
+];
+
+/* ---------- 캘린더 이벤트 ---------- */
+var ICS_EVENTS = {
+  'soc-ins': {
+    confirmed: true, start: '20261230', end: '20261231',
+    name: '중기부 2027 사회보험료 지원 공고 오픈',
+    dateText: '2026-12-30 (공고 오픈)',
+    summary: '[스테이랩 매거진] 사회보험료 지원 2027 공고 오픈',
+    desc: '중기부 2027 사회보험료 지원(고용·산재 50~80%, 최대 5년) 첫 순차 공고 오픈 예정.\n준비 서류: 사업자등록증명, 4대보험 가입내역, 중소기업확인서, 납세증명서.\n※ 세부 공고 전년도 기준·갱신 예정 — 공고문 확인 필수.',
+    url: 'https://sbiz24.kr'
+  },
+  'gyeongnam-ins': {
+    confirmed: true, start: '20270331', end: '20270401',
+    name: '경상남도 소상공인 상생보험 모집 마감',
+    dateText: '2027-03-31 (모집 마감)',
+    summary: '[스테이랩 매거진] 경남 소상공인 상생보험 마감',
+    desc: '경상남도 소상공인 상생보험(민생회복대출 안심보험) 모집 기간 2026-12-24 ~ 2027-03-31.\n준비 서류: 사업자등록증명.\n※ 공고문 확인 필수.',
+    url: 'https://www.giba.or.kr/fe/bizinfo/bizannounce/NR_view.do?bbsCd=11&bizAnnoSeq=922'
+  },
+  'kepco': {
+    confirmed: false, start: '20270201', end: '20270202',
+    name: '한전 소상공인 고효율기기 지원',
+    dateText: '2월 초 예정 (확정 전)',
+    summary: '[예정·확정 전] 한전 고효율기기 지원 공고 확인 (스테이랩 매거진)',
+    desc: '확정된 마감일이 아닙니다. 2027 예산 440억, 2월 초 공고 예상.\n1등급 제품 40%, 최대 480만 원. 냉동고·중고·렌탈 제외.\n준비: 1등급 라벨·명판·설치 전경 사진 3컷.\n문의 1551-1212 / https://en-ter.co.kr/ac/main/main.do',
+    url: 'https://en-ter.co.kr/ac/main/main.do'
+  },
+  'kakao-pay': {
+    confirmed: false, start: '20270201', end: '20270202',
+    name: '카카오페이 오래오래 함께가게',
+    dateText: '2~4월 모집 예정 (확정 전)',
+    summary: '[예정·확정 전] 카카오페이 오래오래 함께가게 모집 확인 (스테이랩 매거진)',
+    desc: '확정된 일정이 아닙니다. 2027년 2~4월 100개사 모집 예정.\n※ 공고 전 — 함께일하는재단·카카오페이 공지 확인.',
+    url: ''
+  }
+};
+
+var MEMO_EXAMPLE = '예: 고금리 대출 6.5%, 냉장고 오래됨, 임차 2년 차, 4대보험 가입';
+var AI_PROMPT = '스테이랩 매거진 2027년 1월호 미니앱에서 컨설팅 진단서를 봤어. 피클(Pickle) 기준으로 내 조건에 맞는 신청 순서·빠진 서류·은행 문의를 정밀 확인해 줘.';
+
+/* ---------- 상태 ---------- */
+function defaultState() {
+  return {
+    mode: 'wipe', font: false, tab: 'cards', cardView: 'wizard', step: 0,
+    region: null, bizType: null, years: null, age: null, concerns: [],
+    loan: null, credit: null, rent: false, industry: null, memo: '', docsUnknown: false,
+    docs: { bizreg: false, sme: false, vat: false, taxclear: false, ins4: false },
+    selected: {}, upcoming: false, memoInclude: false,
+    photos: {}, prep: {},
+    catFilter: 'all', catQuery: ''
+  };
+}
+var state = defaultState();
+var toastTimer = null;
+
+/* ---------- 저장소 ---------- */
+function persistKey(key, val) {
+  if (state.mode !== 'save') return;
+  try {
+    if (val === '' || val === null || typeof val === 'undefined' || val === undefined) localStorage.removeItem(PREFIX + key);
+    else localStorage.setItem(PREFIX + key, String(val));
+  } catch (e) { /* 저장 불가 환경은 조용히 무시 */ }
+}
+function clearAllKeys() {
+  try {
+    var del = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(PREFIX) === 0) del.push(k);
+    }
+    del.forEach(function (k) { localStorage.removeItem(k); });
+  } catch (e) {}
+}
+function saveAll() {
+  if (state.mode !== 'save') return;
+  try {
+    localStorage.setItem(PREFIX + 'mode', 'save');
+    persistKey('font', state.font ? '1' : '');
+    persistKey('tab', state.tab);
+    persistKey('cardView', state.cardView);
+    persistKey('step', String(state.step));
+    ['region', 'bizType', 'years', 'age', 'loan', 'credit', 'industry'].forEach(function (k) {
+      persistKey(k, state[k] || '');
+    });
+    persistKey('concerns', JSON.stringify(state.concerns || []));
+    persistKey('rent', state.rent ? '1' : '');
+    persistKey('memo', state.memo || '');
+    persistKey('docsUnknown', state.docsUnknown ? '1' : '');
+    DOCS.forEach(function (d) { persistKey('doc_' + d.id, state.docs[d.id] ? '1' : ''); });
+    persistKey('upcoming', state.upcoming ? '1' : '');
+    persistKey('memoInclude', state.memoInclude ? '1' : '');
+    Object.keys(ICS_EVENTS).forEach(function (pid) { persistKey('sel_' + pid, state.selected[pid] ? '1' : ''); });
+    Object.keys(state.photos).forEach(function (k) { if (state.photos[k]) persistKey('photo_' + k, '1'); });
+    Object.keys(state.prep).forEach(function (k) { if (state.prep[k]) persistKey('prep_' + k, '1'); });
+  } catch (e) {}
+}
+function loadState() {
+  var s = defaultState();
+  s.mode = 'save';
+  var g = function (k) { try { return localStorage.getItem(PREFIX + k); } catch (e) { return null; } };
+  s.font = g('font') === '1';
+  s.tab = g('tab') === 'catalog' ? 'catalog' : 'cards';
+  s.cardView = g('cardView') === 'report' ? 'report' : 'wizard';
+  var st = parseInt(g('step') || '0', 10);
+  s.step = isNaN(st) ? 0 : Math.max(0, Math.min(5, st));
+  ['region', 'bizType', 'years', 'age', 'loan', 'credit', 'industry'].forEach(function (k) {
+    var v = g(k);
+    var ok = (LABELS[k] || []).some(function (o) { return o.id === v; });
+    s[k] = ok ? v : null;
+  });
+  try {
+    var c = JSON.parse(g('concerns') || '[]');
+    if (Array.isArray(c)) s.concerns = c.filter(function (x) { return CONCERNS.some(function (q) { return q.id === x; }); });
+  } catch (e) {}
+  s.rent = g('rent') === '1';
+  s.memo = g('memo') || '';
+  s.docsUnknown = g('docsUnknown') === '1';
+  DOCS.forEach(function (d) { s.docs[d.id] = g('doc_' + d.id) === '1'; });
+  s.upcoming = g('upcoming') === '1';
+  s.memoInclude = g('memoInclude') === '1';
+  Object.keys(ICS_EVENTS).forEach(function (pid) { s.selected[pid] = g('sel_' + pid) === '1'; });
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k || k.indexOf(PREFIX) !== 0 || localStorage.getItem(k) !== '1') continue;
+      if (k.indexOf(PREFIX + 'photo_') === 0) s.photos[k.slice((PREFIX + 'photo_').length)] = true;
+      if (k.indexOf(PREFIX + 'prep_') === 0) s.prep[k.slice((PREFIX + 'prep_').length)] = true;
+    }
+  } catch (e) {}
+  return s;
+}
+
+/* ---------- 유틸 ---------- */
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function labelOf(group, id) {
+  var arr = LABELS[group] || [];
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i].label;
+  return '';
+}
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2800);
+}
+function hideToast() {
+  var t = document.getElementById('toast');
+  if (t) t.classList.remove('on');
+  if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+}
+function scrollTop() { window.scrollTo(0, 0); }
+
+/* ---------- 매칭 로직 ---------- */
+function hitsFor(p) {
+  var t = (state.memo || '').toLowerCase();
+  if (!t) return [];
+  return (p.keywords || []).filter(function (k) { return t.indexOf(String(k).toLowerCase()) !== -1; });
+}
+function evaluate(p, hits) {
+  var c = state.concerns || [];
+  var taxReason = '국세·지방세 체납·연체가 있으면 대부분 지원사업·대출에서 1순위 탈락 — 홈택스·위택스 납부·분납 상담부터 먼저';
+  var ht = hits.length ? (' · 이력 메모 키워드: ' + hits.slice(0, 3).join(', ')) : '';
+  var taxdue = state.credit === 'taxdue';
+  var hit = hits.length > 0;
+
+  switch (p.id) {
+    case 'soc-ins':
+      if (state.bizType === 'pre') return { tier: 'ref', reason: '예비창업·기타 사업자 — 사업자등록 후 신청 가능' };
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (c.indexOf('insurance') !== -1 || hit) return { tier: 'prep', reason: '2026-12-30 공고 오픈 예정 — 4대보험 가입내역 미리 준비' + ht };
+      return { tier: 'ref', reason: '선택한 고민·메모와 연관 없음 — 직원 고용·4대보험 부담이 있으면 확인' };
+
+    case 'policy-fund':
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (state.bizType === 'pre') return { tier: 'prep', reason: '예비창업·기타 — 신청 가능 여부 공고문 확인 후 준비' };
+      if (c.indexOf('interest') !== -1 || c.indexOf('operating') !== -1 || state.loan === 'high' || state.loan === 'repay' || state.credit === 'low' || hit) {
+        var r = '소상공인 정책자금 4조 5,500억 — ';
+        if (state.credit === 'low') r += '신용취약자금(1%p 인하) 대상 확인, ';
+        if (c.indexOf('interest') !== -1 || state.loan === 'high') r += '일반경영안정자금 2%p 이차보전(최대 1억)·대환 4,000억 은행 문의';
+        else if (state.loan === 'repay') r += '대환 4,000억·은행 상환 조건 문의';
+        else r += '취급 은행에 2027 접수 일정 문의';
+        return { tier: 'now', reason: r + ht };
+      }
+      return { tier: 'ref', reason: '고민·대출 상태와 연관 없음 — 운영자금·이자 부담 생기면 확인' };
+
+    case 'health-care':
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (c.indexOf('health') !== -1 || hit) return { tier: 'prep', reason: '2027년 신설 — 검진 시 최대 10만 원, 세부 공고 확인 후 신청' + ht };
+      return { tier: 'ref', reason: '건강·휴업 고민 미선택 — 신설 사업 공고가 나오면 확인' };
+
+    case 'delivery-app':
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (c.indexOf('online') !== -1 || hit) return { tier: 'prep', reason: '2027년 신설 상생배달앱 지원 — 공고 확인 후 신청' + ht };
+      return { tier: 'ref', reason: '온라인 판로·홍보 고민 미선택 — 배달앱 비용이 부담이면 확인' };
+
+    case 'youth-ins':
+      if (state.age === 'over40') return { tier: 'ref', reason: '청년창업 대상 — 만 40세 이상은 대상 아님 가능성 높음(공고문 확인)' };
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (state.age === 'young') return { tier: 'prep', reason: '만 17~39세 청년 창업자 대상 신설 — 공고문 확인 후 준비' + ht };
+      return { tier: 'ref', reason: '연령 미선택 — 청년창업 대상 여부 공고문 확인' };
+
+    case 'shinhan':
+      if (taxdue) return { tier: 'ref', reason: '체납·연체 시 은행 상생금융 대상 제외 가능 — 은행 확인 필수' };
+      if (state.loan === 'high' || state.loan === 'repay' || hit) return { tier: 'now', reason: '연 6%↑ 고금리 대출 — 최대 4%p 이자환급·원금감면 신한은행 조회' + ht };
+      if (state.loan === 'none') return { tier: 'ref', reason: '대출 없음 — 고금리 대출이 생기면 참고' };
+      return { tier: 'ref', reason: '대출 상태 미선택 — 고금리 대출 있으면 신한은행 문의' };
+
+    case 'kbnhnh':
+      if (taxdue) return { tier: 'ref', reason: '체납·연체 시 은행 상생금융 대상 제외 가능 — 은행 확인 필수' };
+      if (state.loan === 'high' || state.loan === 'repay' || hit) return { tier: 'now', reason: '연 5%↑ 대출 — KB 최대 4%p·NH 최대 3%p 이자환급·원금상환 은행 조회' + ht };
+      if (state.loan === 'none') return { tier: 'ref', reason: '대출 없음 — 대출이 생기면 참고' };
+      return { tier: 'ref', reason: '대출 상태 미선택 — 연 5% 이상 대출 있으면 KB국민·NH농협 문의' };
+
+    case 'woori-rent':
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (!state.rent) return { tier: 'ref', reason: '월세 임차 매장 아님 — 임차사업장 전용 상품' };
+      if (c.indexOf('operating') !== -1 || c.indexOf('interest') !== -1 || state.loan === 'high' || state.loan === 'repay' || hit) {
+        return { tier: 'now', reason: '월세 임차 매장 · 최대 5,000만 원(90% 보증, 5년) — 우리은행 문의' + ht };
+      }
+      return { tier: 'prep', reason: '월세 임차 매장 해당 — 운영자금 필요 시 우리은행 문의' };
+
+    case '119plus':
+      if (state.loan === 'repay' || state.loan === 'high' || state.credit === 'low' || state.credit === 'taxdue' || hit) {
+        var rr = '연체 예방·만기연장·장기분할 대환·금리 감면 — 카카오뱅크·우리은행 상담';
+        if (state.credit === 'taxdue') rr += ' (체납은 홈택스·위택스 정리도 함께)';
+        return { tier: 'now', reason: rr + ht };
+      }
+      return { tier: 'ref', reason: '대출·신용 걱정 없음 — 참고' };
+
+    case 'youth-ladder':
+      if (state.age === 'over40') return { tier: 'ref', reason: '만 17~39세 대상 — 연령 조건 미충족' };
+      if (state.age === 'young' && state.years === '7plus') return { tier: 'ref', reason: '창업 7년 이내 조건 미충족' };
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (state.age === 'young' && (state.years === 'lt1' || state.years === '1to7')) {
+        if (state.region === 'gng') return { tier: 'now', reason: '만 17~39세·창업 7년 이내 일치 — BNK경남은행에 문의 (담보·보증료 없이 연 3%대, 최대 3억)' + ht };
+        if (state.region === 'busan_gn') return { tier: 'now', reason: '연령·업력 조건 일치 — BNK경남은행 등 취급 은행 확인' + ht };
+        if (state.region === 'other') return { tier: 'prep', reason: '연령·업력 조건 일치 — 취급 은행이 지역 제한 있는지 확인 후 문의' + ht };
+        return { tier: 'prep', reason: '연령·업력 조건 일치 — 취급 은행 확인 후 문의' + ht };
+      }
+      return { tier: 'ref', reason: '연령·업력 미선택 — 만 17~39세·창업 7년 이내면 확인' };
+
+    case 'kepco':
+      if (state.bizType === 'pre') return { tier: 'ref', reason: '예비창업·기타 — 사업자등록 후 신청 가능' };
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (c.indexOf('hvac') !== -1 || hit) return { tier: 'prep', reason: '2월 초 공고 예상(2027 예산 440억) — 1등급 40% 최대 480만 원, 사진 3컷 미리 준비' + ht };
+      return { tier: 'ref', reason: '냉난방기·냉장고 교체 고민 미선택 — 교체 계획 있으면 확인' };
+
+    case 'kakao-pay':
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (c.indexOf('online') !== -1 || c.indexOf('operating') !== -1 || hit) return { tier: 'prep', reason: '2027년 2~4월 100개사 모집 예정(확정 전) — 공고 알림 준비' + ht };
+      return { tier: 'ref', reason: '온라인 판로·운영 고민 미선택 — 공고가 나오면 확인' };
+
+    case 'gyeongnam-ins':
+      if (state.region === 'other') return { tier: 'ref', reason: '경상남도 지역 한정 — 지역 조건 미충족' };
+      if (state.region === 'busan_gn') return { tier: 'ref', reason: '경남 도내 사업장이면 대상 가능 — 공고문에서 지역 확인 후 신청' };
+      if (taxdue) return { tier: 'ref', reason: taxReason };
+      if (state.region === 'gng') {
+        if (c.indexOf('health') !== -1 || c.indexOf('operating') !== -1 || c.indexOf('insurance') !== -1 || c.indexOf('interest') !== -1 || hit) {
+          return { tier: 'now', reason: '경남 소재 · 2027-03-31 마감 — 민생회복대출 안심보험 공고 확인' + ht };
+        }
+        return { tier: 'ref', reason: '경남 소재 지원 — 선택한 고민과 연관 없음 (관심 있으면 공고 확인)' };
+      }
+      return { tier: 'ref', reason: '지역 미선택 — 경남 소재라면 공고 확인' };
+
+    case 'changwon-nubizone':
+      if (state.region === 'gng') {
+        if (state.bizType === 'pre') return { tier: 'ref', reason: '예비창업·기타 — 사업자등록 후 가맹점 등록 가능' };
+        if (c.indexOf('online') !== -1 || hit) return { tier: 'now', reason: '창원 소재 · 가맹점 수수료 0%·소비자 10% 할인 — 소진 시 종료' + ht };
+        return { tier: 'prep', reason: '창원 소재 — 가맹점 등록 참고 (수수료 0%, 소진 시 종료)' };
+      }
+      if (state.region === 'busan_gn' || state.region === 'other') return { tier: 'ref', reason: '창원시 소재 가맹점 한정 — 지역 조건 미충족' };
+      return { tier: 'ref', reason: '지역 미선택 — 창원 소재라면 확인' };
+  }
+  return { tier: 'ref', reason: '공고문 확인 필요' };
+}
+function evaluateAll() {
+  var out = PROGRAMS.map(function (p, idx) {
+    var hits = hitsFor(p);
+    var r = evaluate(p, hits);
+    return { p: p, hits: hits, tier: r.tier, reason: r.reason, idx: idx };
+  });
+  out.sort(function (a, b) {
+    if (TIER_ORDER[a.tier] !== TIER_ORDER[b.tier]) return TIER_ORDER[a.tier] - TIER_ORDER[b.tier];
+    return a.idx - b.idx;
+  });
+  return out;
+}
+
+/* ============================================================
+   렌더링
+   ============================================================ */
+function applyFont() {
+  document.documentElement.classList.toggle('font-lg', !!state.font);
+  var fb = document.getElementById('fontBtn');
+  if (fb) fb.setAttribute('aria-pressed', state.font ? 'true' : 'false');
+}
+function updateTopbar() {
+  var pill = document.getElementById('modePill');
+  if (!pill) return;
+  var save = state.mode === 'save';
+  pill.textContent = save ? '💾 저장 중' : '🔒 바로 삭제 중';
+  pill.classList.toggle('is-save', save);
+  pill.setAttribute('aria-label', '보안 저장 모드 바꾸기 — 현재: ' + (save ? '저장 중' : '바로 삭제 중'));
+}
+function renderAll() {
+  applyFont();
+  updateTopbar();
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.setAttribute('aria-selected', b.dataset.tab === state.tab ? 'true' : 'false');
+  });
+  document.getElementById('viewCards').hidden = state.tab !== 'cards';
+  document.getElementById('viewCatalog').hidden = state.tab !== 'catalog';
+  if (state.tab === 'cards') {
+    var wiz = state.cardView !== 'report';
+    document.getElementById('wizardView').hidden = !wiz;
+    document.getElementById('reportView').hidden = wiz;
+    if (wiz) renderWizard(); else renderReport();
+  } else {
+    renderCatalog();
+  }
+}
+
+/* ---------- 마법사 ---------- */
+function chipsHTML(group, opts, multi) {
+  return opts.map(function (o) {
+    var on = group === 'concerns' ? (state.concerns || []).indexOf(o.id) !== -1 : state[group] === o.id;
+    return '<button type="button" class="chip' + (multi ? ' multi' : '') + '" data-choice="' + group + '" data-val="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+  }).join('');
+}
+function card1HTML() {
+  return '' +
+    '<div class="card-kicker">카드 1 · 지역 &amp; 사업자</div>' +
+    '<h1 class="card-title">어디서, 어떤 사업자로<br>운영 중이세요?</h1>' +
+    '<p class="card-sub">지역과 사업자 형태에 따라 받을 수 있는 지원이 달라져요.</p>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-region">사업장 지역</div>' +
+      '<p class="field-hint">창원·경남 전용 지원(경남 상생보험·창원 누비전)이 따로 있어요.</p>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-region">' + chipsHTML('region', REGION_OPTS) + '</div>' +
+    '</div>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-biz">사업자 형태</div>' +
+      '<p class="field-hint">아직 사업자등록 전이면 ‘예비창업·기타’를 골라 주세요.</p>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-biz">' + chipsHTML('bizType', BIZ_OPTS) + '</div>' +
+    '</div>';
+}
+function card2HTML() {
+  return '' +
+    '<div class="card-kicker">카드 2 · 업력 &amp; 연령</div>' +
+    '<h1 class="card-title">업력과 사장님 연령대를<br>알려 주세요</h1>' +
+    '<p class="card-sub">청년 지원(만 17~39세)과 업력 조건을 자동으로 걸러 드려요.</p>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-years">사업한 지 몇 년 됐나요?</div>' +
+      '<p class="field-hint">청년희망사다리는 ‘창업 7년 이내’ 조건이 있어요.</p>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-years">' + chipsHTML('years', YEAR_OPTS) + '</div>' +
+    '</div>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-age">사장님 연령대</div>' +
+      '<p class="field-hint">만 40세 이상이면 청년 전용 상품은 자동으로 걸러 드려요.</p>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-age">' + chipsHTML('age', AGE_OPTS) + '</div>' +
+    '</div>';
+}
+function card3HTML() {
+  return '' +
+    '<div class="card-kicker">카드 3 · 지금 급한 고민</div>' +
+    '<h1 class="card-title">지금 가장 급한 고민을<br>모두 골라 주세요</h1>' +
+    '<p class="card-sub">여러 개 고를 수 있어요. 고른 고민에 맞는 사업을 우선순위로 올려 드려요.</p>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-concerns">해당하는 것을 모두 선택</div>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-concerns" aria-multiselectable="true">' + chipsHTML('concerns', CONCERNS, true) + '</div>' +
+    '</div>';
+}
+function card4HTML() {
+  return '' +
+    '<div class="card-kicker">카드 4 · 대출·신용·체납 상태</div>' +
+    '<h1 class="card-title">대출·신용·체납 상태를<br>체크해 주세요</h1>' +
+    '<p class="card-sub">은행권 상생금융과 정책자금의 우선순위가 달라져요.</p>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-loan">지금 있는 대출은?</div>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-loan">' + chipsHTML('loan', LOAN_OPTS) + '</div>' +
+    '</div>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-credit">신용·세금 상태</div>' +
+      '<p class="field-hint">아무것도 없다면 ‘특이사항 없음’을 골라 주세요.</p>' +
+      '<div class="chip-grid" role="group" aria-labelledby="lbl-credit">' + chipsHTML('credit', CREDIT_OPTS) + '</div>' +
+    '</div>' +
+    '<label class="checkline rent-line">' +
+      '<input type="checkbox" data-rent ' + (state.rent ? 'checked' : '') + '>' +
+      '<span><strong>월세 임차 매장이에요</strong><small>우리은행 임차사업장 운영자금(최대 5,000만 원) 조건에 쓰여요</small></span>' +
+    '</label>' +
+    '<div class="glossary">' +
+      '<button type="button" class="glossary-btn" data-action="glossary-toggle" aria-expanded="false" aria-controls="glossaryPanel">📖 헷갈리는 용어 3초 풀이 <span class="g-ico" aria-hidden="true">＋</span></button>' +
+      '<dl class="glossary-list" id="glossaryPanel" hidden>' +
+        '<div><dt>보증서 대출</dt><dd>보증기관(지역신용보증재단·신보·기보)이 보증서를 대신 써 주고 은행에서 빌리는 대출이에요. 담보·신용이 부족해도 가능하지만 보증료가 붙어요.</dd></div>' +
+        '<div><dt>신용(무담보) 대출</dt><dd>집·차 같은 담보 없이 은행이 내 신용점수·매출을 보고 빌려주는 대출이에요. 금리는 보통 더 높아요.</dd></div>' +
+        '<div><dt>담보 대출</dt><dd>부동산 같은 담보를 잡히고 빌리는 대출이에요. 금리가 낮은 대신 담보가 필요해요.</dd></div>' +
+        '<div><dt>이차보전</dt><dd>정부·지자체가 은행 이자의 일부(예: 2%p)를 대신 내 주는 거예요. 대출 금리가 그만큼 낮아지는 효과예요.</dd></div>' +
+        '<div><dt>체납·연체</dt><dd>체납은 세금을 내야 할 때 안 낸 것, 연체는 대출·보험료를 약속한 날에 못 낸 것이에요. 둘 다 지원사업·대출 심사에서 불리해요.</dd></div>' +
+      '</dl>' +
+    '</div>';
+}
+function card5HTML() {
+  return '' +
+    '<div class="card-kicker">카드 5 · 내 가게 이력 메모</div>' +
+    '<h1 class="card-title">내 가게 이력 메모<br><span style="font-size:.62em;font-weight:700;color:var(--quiet)">(선택 — 자유 입력)</span></h1>' +
+    '<p class="card-sub">적어 주시면 맞는 사업명을 바로 추천해 드려요. 비워 두어도 진단서는 받을 수 있어요.</p>' +
+    '<div class="field">' +
+      '<div class="field-label" id="lbl-industry">업종</div>' +
+      '<div class="chip-grid chips-auto" role="group" aria-labelledby="lbl-industry">' + chipsHTML('industry', INDUSTRY_OPTS) + '</div>' +
+    '</div>' +
+    '<div class="field">' +
+      '<label class="field-label" for="memoInput">가게 상황을 한두 줄로 적어 주세요</label>' +
+      '<textarea id="memoInput" class="memo-area" maxlength="200" rows="3" placeholder="' + esc(MEMO_EXAMPLE) + '">' + esc(state.memo || '') + '</textarea>' +
+      '<p class="memo-remind">⚠️ 상호·연락처·사업자번호는 적지 마세요. 입력 내용은 외부로 전송되지 않아요.</p>' +
+      '<div class="memo-match" id="memoMatch" aria-live="polite"></div>' +
+    '</div>';
+}
+function card6HTML() {
+  var list = DOCS.map(function (d) {
+    return '<label class="checkline">' +
+      '<input type="checkbox" data-doc="' + d.id + '" ' + (state.docs[d.id] ? 'checked' : '') + '>' +
+      '<span>' + esc(d.name) + '<small>' + esc(d.portal) + ' · 무료 발급</small></span>' +
+      '</label>';
+  }).join('');
+  return '' +
+    '<div class="card-kicker">카드 6 · 이미 갖고 있는 서류</div>' +
+    '<h1 class="card-title">이미 갖고 있는 서류를<br>체크해 주세요</h1>' +
+    '<p class="card-sub">체크한 서류는 진단서의 ‘없는 서류만 10분 무료 발급 리스트’에서 빼 드려요.</p>' +
+    '<div class="field">' +
+      '<div class="field-label">갖고 있는 서류에 체크</div>' +
+      '<div class="doc-checks">' + list + '</div>' +
+      '<button type="button" class="btn btn-sm btn-block docs-none-btn" data-action="docs-none">모두 없음 / 잘 모르겠어요</button>' +
+    '</div>';
+}
+var CARD_BUILDERS = [card1HTML, card2HTML, card3HTML, card4HTML, card5HTML, card6HTML];
+
+function renderWizard() {
+  var step = state.step;
+  var segs = '';
+  for (var i = 0; i < 6; i++) segs += '<span class="seg' + (i <= step ? ' on' : '') + '"></span>';
+  var isLast = step === 5;
+  var html = '' +
+    '<div class="wizard-head no-print">' +
+      '<div class="progress-row"><span class="progress-count">' + (step + 1) + ' / 6</span><span class="progress-step">' + esc(STEP_NAMES[step]) + '</span></div>' +
+      '<div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="' + (step + 1) + '" aria-label="진단 카드 진행률">' + segs + '</div>' +
+    '</div>' +
+    '<div class="card wizard-card slide-in" id="cardHost">' + CARD_BUILDERS[step]() + '</div>' +
+    '<div class="wizard-nav">' +
+      '<button type="button" class="btn" data-action="prev" ' + (step > 0 ? '' : 'disabled aria-disabled="true"') + '>← 이전</button>' +
+      '<button type="button" class="btn btn-primary nav-next" data-action="next">' + (isLast ? '📋 내 맞춤 컨설팅 진단서 보기' : '다음 →') + '</button>' +
+    '</div>';
+  document.getElementById('wizardView').innerHTML = html;
+  if (step === 4) renderMemoMatch();
+}
+function renderMemoMatch() {
+  var host = document.getElementById('memoMatch');
+  if (!host) return;
+  var t = (state.memo || '').trim();
+  if (!t) {
+    host.innerHTML = '<p class="memo-empty">메모를 적으면 여기에 <strong>바로 맞는 사업명</strong>이 떠요. (비워 두어도 괜찮아요)</p>';
+    return;
+  }
+  var matched = PROGRAMS.map(function (p) { return { p: p, hits: hitsFor(p) }; }).filter(function (x) { return x.hits.length > 0; });
+  if (!matched.length) {
+    host.innerHTML = '<p class="memo-empty">아직 맞는 키워드가 없어요 — 예: “고금리 대출 6.5%”, “냉장고 오래됨”, “임차 2년 차”, “4대보험 가입”</p>';
+    return;
+  }
+  host.innerHTML = '<p class="memo-head">🔎 이 메모로 바로 매칭된 사업 <span class="memo-count">' + matched.length + '건</span></p>' +
+    '<div class="memo-chips">' + matched.map(function (x) {
+      return '<span class="memo-chip"><strong>' + esc(x.p.title) + '</strong><small>' + esc(x.hits.slice(0, 3).join(' · ')) + '</small></span>';
+    }).join('') + '</div>';
+}
+function syncChoiceGroup(group) {
+  document.querySelectorAll('[data-choice="' + group + '"]').forEach(function (b) {
+    var v = b.dataset.val;
+    var on = group === 'concerns' ? (state.concerns || []).indexOf(v) !== -1 : state[group] === v;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function goStep(n) {
+  state.step = Math.max(0, Math.min(5, n));
+  persistKey('step', String(state.step));
+  state.tab = 'cards'; state.cardView = 'wizard';
+  persistKey('tab', 'cards'); persistKey('cardView', 'wizard');
+  renderAll();
+  scrollTop();
+}
+function openReport() {
+  state.tab = 'cards'; state.cardView = 'report';
+  persistKey('tab', 'cards'); persistKey('cardView', 'report');
+  renderAll();
+  scrollTop();
+}
+function switchTab(tab) {
+  state.tab = tab;
+  persistKey('tab', tab);
+  renderAll();
+  scrollTop();
+}
+
+/* ---------- 진단서 ---------- */
+function catTag(p) {
+  return '<span class="tag tag-' + p.cat + '">' + esc(CAT_LABEL[p.cat]) + '</span>';
+}
+function eligTable(p) {
+  var t = p.table;
+  return '<table class="elig"><caption class="sr-only">' + esc(p.title) + ' 자격·조건 6칸 표</caption><tbody>' +
+    '<tr><th scope="row">지원·대출 형태</th><td>' + esc(t.form) + '</td></tr>' +
+    '<tr><th scope="row">신용·연체 조건</th><td>' + esc(t.credit) + '</td></tr>' +
+    '<tr><th scope="row">업력·연령</th><td>' + esc(t.age) + '</td></tr>' +
+    '<tr><th scope="row">매출·규모</th><td>' + esc(t.scale) + '</td></tr>' +
+    '<tr><th scope="row">제외 업종·결격</th><td>' + esc(t.exclude) + '</td></tr>' +
+    '<tr><th scope="row">숨은 비용·제한</th><td>' + esc(t.hidden) + '</td></tr>' +
+    '</tbody></table>';
+}
+function linkBtns(p) {
+  return (p.links || []).map(function (l) {
+    if (l.tel) return '<a class="btn btn-sm" href="' + esc(l.url) + '">' + esc(l.label) + '</a>';
+    return '<a class="btn btn-sm" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
+  }).join('');
+}
+var PHOTO_CUTS = [
+  {
+    key: 'label', title: '1등급 라벨', desc: '제품에 붙은 에너지 1등급 라벨이 또렷하게',
+    svg: '<svg viewBox="0 0 64 44" aria-hidden="true"><rect x="10" y="8" width="44" height="28" rx="4"/><path d="M17 18h11M17 25h18"/><path d="M40 17l4 4 7-9"/></svg>'
+  },
+  {
+    key: 'plate', title: '명판(제조번호)', desc: '제조번호·모델명이 읽히게 가까이',
+    svg: '<svg viewBox="0 0 64 44" aria-hidden="true"><rect x="8" y="12" width="48" height="20" rx="3"/><path d="M14 19h20M14 24h13"/><rect x="40" y="17" width="10" height="10" rx="1"/></svg>'
+  },
+  {
+    key: 'scene', title: '설치 전경', desc: '📍 GPS(위치) 켜고 촬영!',
+    svg: '<svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 35h48M16 35V21h32v14M16 21l4-7h24l4 7M25 35v-9h7v9"/><circle cx="49" cy="10" r="4"/><path d="M49 14v3"/></svg>'
+  }
+];
+function photoCard(p) {
+  var slots = PHOTO_CUTS.map(function (c) {
+    var k = p.id + '_' + c.key;
+    return '<label class="photo-slot">' +
+      '<span class="photo-art">' + c.svg + '</span>' +
+      '<span class="photo-txt"><strong>' + esc(c.title) + '</strong><small>' + esc(c.desc) + '</small></span>' +
+      '<input type="checkbox" data-photo="' + k + '" ' + (state.photos[k] ? 'checked' : '') + ' aria-label="' + esc(c.title) + ' 사진 준비">' +
+      '</label>';
+  }).join('');
+  return '<div class="photo-card"><h4>📸 반려 방지 사진 체크 3컷 <small>(한전 고효율기기)</small></h4><div class="photo-grid">' + slots + '</div></div>';
+}
+function prepBox(p) {
+  if (!p.docIds || !p.docIds.length) return '';
+  var rows = p.docIds.map(function (id) {
+    var d = DOC_BY_ID[id];
+    if (!d) return '';
+    var key = p.id + ':' + id;
+    return '<label class="checkline"><input type="checkbox" data-prep="' + esc(key) + '" ' + (state.prep[key] ? 'checked' : '') + '>' +
+      '<span>' + esc(d.name) + '<small>' + esc(d.portal) + ' · 무료 발급</small></span></label>';
+  }).join('');
+  var extra = (p.extraDocs || []).map(function (x) { return '<div class="prep-extra">+ ' + esc(x) + '</div>'; }).join('');
+  return '<div class="prep-box"><h4>📋 미리 준비할 서류 <small>(최종 서류는 공고문 확인)</small></h4><div class="prep-list">' + rows + extra + '</div></div>';
+}
+function programInner(p, withDocs) {
+  var h = eligTable(p);
+  h += '<div class="steps"><h4>1 → 2 → 3 → 4 쉬운 신청 순서</h4><ol class="steps-list">' + p.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
+  if (p.photo) h += photoCard(p);
+  if (withDocs) h += prepBox(p);
+  if ((p.links && p.links.length) || p.linkNote) {
+    h += '<div class="prog-links">' + linkBtns(p) + '</div>';
+    if (p.linkNote) h += '<p class="link-note">' + esc(p.linkNote) + '</p>';
+  }
+  if (p.script) {
+    h += '<div class="prog-script"><button type="button" class="btn btn-sm btn-script" data-action="copy-bank" data-id="' + p.id + '">📋 은행 문의 멘트 복사</button>' +
+      '<p class="script-preview">“' + esc(p.script) + '”</p></div>';
+  }
+  return h;
+}
+function icsControl(p) {
+  var ev = ICS_EVENTS[p.id];
+  if (!ev) {
+    return '<label class="checkline"><input type="checkbox" disabled aria-disabled="true"><span>📅 내 캘린더에 담기<small>확정 일정 없음 — 공고문 확인 후 직접 메모하세요</small></span></label>';
+  }
+  var on = !!state.selected[p.id];
+  var lbl = ev.confirmed ? '📅 내 캘린더에 담기' : '📅 예정 알림으로 담기 <small>(확정 전 — 아래 ‘예정 시기 알림’을 켜야 .ics에 들어가요)</small>';
+  return '<label class="checkline"><input type="checkbox" data-ics="' + p.id + '" ' + (on ? 'checked' : '') + '>' +
+    '<span>' + lbl + '<small>' + esc(ev.dateText) + '</small></span></label>';
+}
+function progCardReport(r) {
+  var p = r.p;
+  var tags = catTag(p) + (p.badge ? ' <span class="tag tag-note">' + esc(p.badge) + '</span>' : '');
+  if (r.tier === 'ref') {
+    return '<article class="prog card prog-ref" data-pid="' + p.id + '">' +
+      '<div class="prog-top"><div class="prog-tags">' + tags + '</div><span class="tier tier-ref">' + TIER_LABEL.ref + '</span></div>' +
+      '<h3 class="prog-title">' + esc(p.title) + '</h3>' +
+      '<p class="prog-why">' + esc(r.reason) + '</p>' +
+      (ICS_EVENTS[p.id] ? '<div class="cal-row">' + icsControl(p) + '</div>' : '') +
+      '<details class="prog-more"><summary>자세히 보기 (자격 6칸 표 · 신청 순서 · 링크)</summary>' +
+      '<div class="prog-body">' + programInner(p, false) + '</div></details>' +
+      '</article>';
+  }
+  var tierCls = r.tier === 'now' ? 'tier-now' : 'tier-prep';
+  return '<article class="prog card prog-' + r.tier + '" data-pid="' + p.id + '">' +
+    '<div class="prog-top"><div class="prog-tags">' + tags + '</div><span class="tier ' + tierCls + '">' + TIER_LABEL[r.tier] + '</span></div>' +
+    '<h3 class="prog-title">' + esc(p.title) + '</h3>' +
+    '<p class="prog-sub">' + esc(p.sub) + '</p>' +
+    '<p class="prog-date">📅 ' + esc(p.dateLabel) + '</p>' +
+    '<p class="prog-why"><strong>왜 이 사업?</strong> ' + esc(r.reason) + '</p>' +
+    '<div class="cal-row">' + icsControl(p) + '</div>' +
+    programInner(p, false) +
+    '</article>';
+}
+function docCardHTML(d, withBadges) {
+  var badges = withBadges ? '<div class="doc-badges">' + d.badges.map(function (b) { return '<span class="tag tag-soft">' + esc(b) + '</span>'; }).join('') + '</div>' : '';
+  return '<article class="doc-item">' +
+    '<h3>' + esc(d.name) + '</h3>' + badges +
+    '<p class="doc-portal">' + esc(d.portal) + '</p>' +
+    '<p class="doc-tip">' + esc(d.tip) + '</p>' +
+    '<div class="prog-links">' + d.links.map(function (l) { return '<a class="btn btn-sm" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join('') + '</div>' +
+    '</article>';
+}
+function buildTodos(res) {
+  var now = res.filter(function (r) { return r.tier === 'now'; });
+  var prep = res.filter(function (r) { return r.tier === 'prep'; });
+  var missing = DOCS.filter(function (d) { return !state.docs[d.id]; });
+  var todos = [];
+  if (state.credit === 'taxdue') todos.push('홈택스·위택스에서 국세·지방세 체납·연체부터 확인하고 납부·분납 상담 받기');
+  else if (state.loan === 'high') todos.push('거래 은행(신한·KB국민·NH농협)에 고금리 대출 이자환급 대상 조회 — 아래 ‘은행 문의 멘트’를 복사해 전화');
+  else if (state.loan === 'repay') todos.push('카카오뱅크·우리은행 ‘소상공인 119+’에 만기연장·장기분할 대환 상담');
+  else if (now.length) todos.push(now[0].p.title + ' — 지금 바로 신청·문의해 보세요');
+  else todos.push('카드 진단에서 급한 고민을 고르면 오늘 할 일을 딱 정해 드려요');
+  if (missing.length) todos.push('없는 기본서류 무료 발급: ' + missing.slice(0, 3).map(function (d) { return d.name; }).join(', ') + (missing.length > 3 ? (' 외 ' + (missing.length - 3) + '종') : ''));
+  else todos.push('기본서류 5종은 준비 완료 — 발급일이 너무 오래되지 않았는지 확인');
+  if (prep.length) todos.push('오픈 전 미리 준비: ' + prep.slice(0, 3).map(function (r) { return r.p.title; }).join(', ') + (prep.length > 3 ? (' 외 ' + (prep.length - 3) + '건') : ''));
+  else todos.push('📅 캘린더에 담아 두면 12/30·3/31을 놓치지 않아요 — 아래 캘린더 저장에서 .ics 받기');
+  return todos.slice(0, 3);
+}
+function renderReport() {
+  var res = evaluateAll();
+  var nowList = res.filter(function (r) { return r.tier === 'now'; });
+  var prepList = res.filter(function (r) { return r.tier === 'prep'; });
+  var refList = res.filter(function (r) { return r.tier === 'ref'; });
+  var missing = DOCS.filter(function (d) { return !state.docs[d.id]; });
+
+  var pills = [];
+  if (state.region) pills.push(labelOf('region', state.region));
+  if (state.bizType) pills.push(labelOf('bizType', state.bizType));
+  if (state.years) pills.push('업력 ' + labelOf('years', state.years));
+  if (state.age) pills.push(labelOf('age', state.age));
+  if (state.rent) pills.push('월세 임차');
+  if (state.industry) pills.push(labelOf('industry', state.industry));
+  if (state.loan === 'high') pills.push('고금리 대출');
+  if (state.loan === 'repay') pills.push('상환·연체 걱정');
+  if (state.credit === 'low') pills.push('저신용·신용취약');
+  if (state.credit === 'taxdue') pills.push('체납·연체 있음');
+  var snapshotHTML = pills.length
+    ? pills.map(function (p) { return '<span class="snap-pill">' + esc(p) + '</span>'; }).join('')
+    : '<span class="pill-empty">아직 조건을 고르지 않았어요 — 카드 진단을 채우면 더 정확해져요.</span>';
+
+  var warnings = '';
+  if (state.credit === 'taxdue') warnings += '<div class="warn-banner warn-red"><strong>⚠️ 국세·지방세 체납·연체가 있으면 대부분 지원사업·대출에서 1순위 탈락합니다.</strong> 홈택스·위택스 납부/분납 상담부터 먼저 챙기세요!</div>';
+  if (state.credit === 'low') warnings += '<div class="warn-banner warn-blue">저신용·신용취약이면 보증서 대출(지역신용보증재단)·정책자금 신용취약자금·소상공인 119+부터 상담하세요.</div>';
+  if (state.bizType === 'pre') warnings += '<div class="warn-banner warn-soft">예비창업·기타 사업자예요 — 사업자등록 후 신청할 수 있는 사업이 많아요. 지금은 서류·사업계획 준비부터!</div>';
+
+  var todos = buildTodos(res);
+  var todoHTML = '<div class="todo-card"><h2>✅ 오늘 먼저 할 일 3가지</h2><ol class="todo-list">' + todos.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>';
+
+  var selCnt = Object.keys(ICS_EVENTS).filter(function (pid) {
+    return state.selected[pid] && (ICS_EVENTS[pid].confirmed || state.upcoming);
+  }).length;
+
+  var missingHTML = missing.length
+    ? '<div class="grid-cards">' + missing.map(function (d) { return docCardHTML(d, true); }).join('') + '</div>'
+    : '<div class="card"><p style="margin:0;font-weight:700">🎉 기본서류 5종을 모두 갖고 있어요! 발급일이 너무 오래되지 않았는지만 확인하세요.</p></div>';
+
+  var html = '' +
+    '<div class="report-head">' +
+      '<p class="report-issue">스테이랩 매거진 · 2027년 1월호 · 최종 확인일 <span style="white-space:nowrap">2026-12-28</span></p>' +
+      '<h1 class="report-title">📋 사장님 맞춤 컨설팅 진단서</h1>' +
+      '<p class="report-lead">카드 진단 답변을 바탕으로 지원사업·은행 상생금융 14개를 <strong>우선순위대로</strong> 골라 드렸어요.</p>' +
+      '<div class="snapshot">' + snapshotHTML + '</div>' +
+      '<p class="count-summary">지금 바로 확인 <strong>' + nowList.length + '건</strong> · 미리 준비 <strong>' + prepList.length + '건</strong> <span style="color:var(--quiet)">· 참고 ' + refList.length + '건</span></p>' +
+      '<div class="count-band">' +
+        '<div class="count-box"><span class="count-num">' + nowList.length + '</span><span class="count-lbl">🔴 지금 바로</span></div>' +
+        '<div class="count-box"><span class="count-num">' + prepList.length + '</span><span class="count-lbl">🔵 미리 준비</span></div>' +
+        '<div class="count-box"><span class="count-num">' + refList.length + '</span><span class="count-lbl">⚪ 참고</span></div>' +
+      '</div>' +
+      '<div class="report-head-actions no-print">' +
+        '<button type="button" class="btn btn-sm" data-action="edit-answers">← 카드 진단 답변 고치기</button>' +
+        (selCnt ? '<button type="button" class="btn btn-sm" data-action="jump-cal">📅 선택한 일정 ' + selCnt + '개 저장 ↓</button>' : '') +
+      '</div>' +
+    '</div>' +
+    warnings + todoHTML;
+
+  if (nowList.length) {
+    html += '<section class="report-sec" id="secNow"><h2 class="sec-title"><span class="sec-count">' + nowList.length + '</span> 🔴 지금 바로 신청·은행 문의</h2>' +
+      '<p class="sec-sub">지금 신청하거나 은행에 바로 문의할 수 있는 사업이에요.</p>' +
+      '<div class="grid-cards">' + nowList.map(progCardReport).join('') + '</div></section>';
+  }
+  if (prepList.length) {
+    html += '<section class="report-sec" id="secPrep"><h2 class="sec-title"><span class="sec-count">' + prepList.length + '</span> 🔵 오픈 전 미리 준비</h2>' +
+      '<p class="sec-sub">공고 전이거나, 서류·자격을 미리 준비해 두면 좋은 사업이에요.</p>' +
+      '<div class="grid-cards">' + prepList.map(progCardReport).join('') + '</div></section>';
+  }
+  if (refList.length) {
+    html += '<section class="report-sec" id="secRef"><h2 class="sec-title"><span class="sec-count">' + refList.length + '</span> ⚪ 조건 미충족·참고</h2>' +
+      '<p class="sec-sub">지금 조건과 맞지 않거나 참고만 하면 되는 사업이에요. 펼쳐서 조건을 확인해 보세요.</p>' +
+      '<div class="grid-cards">' + refList.map(progCardReport).join('') + '</div></section>';
+  }
+
+  html += '<section class="report-sec" id="docsSec"><h2 class="sec-title">📎 내게 없는 서류만 쏙! 10분 무료 발급 리스트</h2>' +
+    '<p class="sec-sub">카드 6에서 체크한 서류는 빼고, <strong>아직 없는 ' + missing.length + '종</strong>만 모았어요. 모두 무료예요.</p>' +
+    missingHTML +
+    '<div class="strip" id="creditStrip">' +
+      '<h3>🔎 내 신용점수·체납 무료 확인 + 보증기관 전화번호</h3>' +
+      '<ul class="strip-list">' +
+        '<li><strong>신용점수 무료 확인</strong> — NICE지키미 · KCB 올크레딧 (무료 조회)</li>' +
+        '<li><strong>국세 체납</strong> 홈택스 <a href="https://hometax.go.kr" target="_blank" rel="noopener">hometax.go.kr</a> · <strong>지방세 체납</strong> 위택스 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">wetax.go.kr</a> · 정부24 <a href="https://www.gov.kr" target="_blank" rel="noopener">gov.kr</a></li>' +
+        '<li><strong>지역신용보증재단</strong> <a href="tel:15887365">1588-7365</a> · <strong>신용보증기금(신보)</strong> <a href="tel:15886565">1588-6565</a> · <strong>기술보증기금(기보)</strong> <a href="tel:15441120">1544-1120</a></li>' +
+      '</ul>' +
+      '<p class="strip-note">※ 대표번호는 2026-12 확인 기준이며, 통화 전 공식 홈페이지에서 최신 번호를 확인하세요.</p>' +
+    '</div>' +
+  '</section>';
+
+  html += '<section class="report-sec" id="calSection"><h2 class="sec-title">📅 선택한 지원사업 내 캘린더에 저장하기</h2>' +
+    '<p class="sec-sub">확정 날짜만 정확히 넣고, 공고 전 일정은 ‘예정(확정 전)’ 꼬리표로 구분해요.</p>' +
+    '<div class="card cal-card" id="calCard">' + renderCalendarCard() + '</div></section>';
+
+  html += '<section class="report-sec action-strip" id="actionStrip">' +
+    '<h2 class="sec-title">📤 공유·저장·전달</h2>' +
+    '<label class="checkline memo-include"><input type="checkbox" id="memoInclude" ' + (state.memoInclude ? 'checked' : '') + '>' +
+      '<span>10줄 요약에 ‘이력 메모’ 내용도 함께 넣기<small>기본은 메모를 빼고 보내요.</small></span></label>' +
+    '<div class="action-grid">' +
+      '<button type="button" class="btn" data-action="copy-10line">👨‍💼 배우자·세무사·은행 전달용 10줄 복사</button>' +
+      '<button type="button" class="btn" data-action="copy-general">📋 단톡방 공유용 일반 요약 복사</button>' +
+      '<button type="button" class="btn" data-action="print">🖨️ A4 진단서 인쇄</button>' +
+      '<button type="button" class="btn" data-action="copy-ai">🤖 AI 비서한테 정밀 확인 (프롬프트 복사)</button>' +
+      '<a class="btn" href="prompt:' + esc(AI_PROMPT) + '">🤖 피클 앱에서 바로 보내기 ↗</a>' +
+      '<button type="button" class="btn btn-danger-outline" data-action="wipe-open">🧹 지금 바로 모든 입력 지우기</button>' +
+    '</div>' +
+    '<p class="action-note">※ ‘피클 앱에서 바로 보내기’는 피클(Pickle) 미니앱 안에서만 열려요. 일반 웹에서는 ‘프롬프트 복사’를 눌러 AI 대화창에 붙여 넣으세요. · 복사 문구 하단에는 기준일·면책 1줄이 함께 들어가요.</p>' +
+  '</section>';
+
+  document.getElementById('reportView').innerHTML = html;
+}
+
+/* ---------- 캘린더 ---------- */
+function gcalUrl(pid) {
+  var ev = ICS_EVENTS[pid];
+  var q = 'action=TEMPLATE' +
+    '&text=' + encodeURIComponent(ev.summary) +
+    '&dates=' + encodeURIComponent(ev.start + '/' + ev.end) +
+    '&details=' + encodeURIComponent(ev.desc + '\n\n스테이랩 매거진 2027년 1월호 (2026-12-28 기준 · 참고용)');
+  return 'https://calendar.google.com/calendar/render?' + q;
+}
+function renderCalendarCard() {
+  var rows = Object.keys(ICS_EVENTS).map(function (pid) {
+    var ev = ICS_EVENTS[pid];
+    var on = !!state.selected[pid];
+    var html = '<div class="cal-item">' +
+      '<label class="checkline"><input type="checkbox" data-ics="' + pid + '" ' + (on ? 'checked' : '') + '>' +
+      '<span class="cal-info"><span class="cal-name">' + esc(ev.name) + '</span>' +
+      '<span class="cal-date ' + (ev.confirmed ? 'ok' : 'soon') + '">' + (ev.confirmed ? '✅ 확정 일정' : '🕒 예정(확정 전)') + ' · ' + esc(ev.dateText) + '</span></span></label>';
+    if (ev.confirmed) {
+      html += '<a class="btn btn-sm" href="' + esc(gcalUrl(pid)) + '" target="_blank" rel="noopener">➕ 구글 캘린더 열기</a>';
+    } else {
+      html += '<span class="cal-note">확정된 공고일이 아니에요 — 체크하고 아래 ‘예정 시기 알림’을 켜야 .ics에 들어가요.</span>';
+    }
+    html += '</div>';
+    return html;
+  }).join('');
+  var selCount = Object.keys(ICS_EVENTS).filter(function (pid) {
+    return state.selected[pid] && (ICS_EVENTS[pid].confirmed || state.upcoming);
+  }).length;
+  return '<p class="cal-lead">체크한 사업만 <strong>.ics</strong> 파일에 담겨요. <strong>D-3·D-1 알림</strong>·공식 링크·준비서류 메모가 함께 들어가요.</p>' +
+    '<div class="cal-list">' + rows + '</div>' +
+    '<label class="checkline cal-upcoming"><input type="checkbox" data-upcoming ' + (state.upcoming ? 'checked' : '') + '>' +
+    '<span>예정 시기 알림도 같이 넣기<small>한전 2월 초 · 카카오페이 2~4월 — 확정 전, 알림용으로만 표시</small></span></label>' +
+    '<button type="button" class="btn btn-primary btn-block" data-action="ics-download" ' + (selCount ? '' : 'disabled aria-disabled="true"') + '>📅 .ics 파일 저장 (' + selCount + '개 일정)</button>' +
+    '<p class="cal-foot">파일명: staylab-grants-2027-01.ics · 아이폰·갤럭시·구글 캘린더에서 열 수 있어요.</p>';
+}
+function refreshCalCard() {
+  var host = document.getElementById('calCard');
+  if (host) host.innerHTML = renderCalendarCard();
+}
+function icsEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+}
+function foldIcs(line) {
+  var enc = new TextEncoder();
+  if (enc.encode(line).length <= 75) return line;
+  var out = [], cur = '', curBytes = 0, limit = 75;
+  for (var ch of line) {
+    var b = enc.encode(ch).length;
+    if (curBytes + b > limit) {
+      out.push(cur);
+      cur = ' ' + ch;
+      curBytes = 1 + b;
+    } else {
+      cur += ch;
+      curBytes += b;
+    }
+  }
+  if (cur) out.push(cur);
+  return out.join('\r\n');
+}
+function buildICS() {
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//StayLab Magazine//2027-01 KO//KO',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:스테이랩 매거진 2027년 1월호'
+  ];
+  var count = 0;
+  Object.keys(ICS_EVENTS).forEach(function (pid) {
+    var ev = ICS_EVENTS[pid];
+    if (!state.selected[pid]) return;
+    if (!ev.confirmed && !state.upcoming) return;
+    count++;
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:staylab-2027-01-' + pid + '@staylab-magazine');
+    lines.push('DTSTAMP:20261228T000000Z');
+    lines.push('DTSTART;VALUE=DATE:' + ev.start);
+    lines.push('DTEND;VALUE=DATE:' + ev.end);
+    lines.push('SUMMARY:' + icsEsc(ev.summary));
+    lines.push('DESCRIPTION:' + icsEsc(ev.desc + '\n\n스테이랩 매거진 2027년 1월호 · 2026-12-28 기준 참고용. 실제 일정·자격은 공고문에서 확인하세요.'));
+    if (ev.url) lines.push('URL:' + ev.url);
+    lines.push('BEGIN:VALARM');
+    lines.push('ACTION:DISPLAY');
+    lines.push('DESCRIPTION:' + icsEsc('D-3 알림 · ' + ev.summary));
+    lines.push('TRIGGER:-P3D');
+    lines.push('END:VALARM');
+    lines.push('BEGIN:VALARM');
+    lines.push('ACTION:DISPLAY');
+    lines.push('DESCRIPTION:' + icsEsc('D-1 알림 · ' + ev.summary));
+    lines.push('TRIGGER:-P1D');
+    lines.push('END:VALARM');
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  var folded = lines.map(foldIcs).join('\r\n') + '\r\n';
+  return { text: folded, eventCount: count };
+}
+function downloadICS() {
+  var res = buildICS();
+  if (!res.eventCount) {
+    toast('캘린더에 담긴 일정이 없어요 — 먼저 📅 내 캘린더에 담기를 체크해 주세요');
+    return;
+  }
+  var blob = new Blob([res.text], { type: 'text/calendar;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'staylab-grants-2027-01.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  toast('📅 staylab-grants-2027-01.ics 파일을 만들었어요 (' + res.eventCount + '개 일정 · D-3·D-1 알림 포함)');
+}
+
+/* ---------- 공유 문구 ---------- */
+function buildTenLine() {
+  var res = evaluateAll();
+  var now = res.filter(function (r) { return r.tier === 'now'; });
+  var prep = res.filter(function (r) { return r.tier === 'prep'; });
+  var ref = res.filter(function (r) { return r.tier === 'ref'; });
+  var missing = DOCS.filter(function (d) { return !state.docs[d.id]; });
+  var cond = [];
+  if (state.region) cond.push(labelOf('region', state.region));
+  if (state.bizType) cond.push(labelOf('bizType', state.bizType));
+  if (state.years) cond.push('업력 ' + labelOf('years', state.years));
+  if (state.age) cond.push(labelOf('age', state.age));
+  if (state.rent) cond.push('월세 임차');
+  if (state.industry) cond.push('업종 ' + labelOf('industry', state.industry));
+  var line2 = '내 조건: ' + (cond.length ? cond.join(' | ') : '미선택');
+  if (state.memoInclude && (state.memo || '').trim()) line2 += ' | 메모: ' + state.memo.trim().replace(/\s+/g, ' ').slice(0, 80);
+
+  var firstAct = '';
+  if (state.credit === 'taxdue') firstAct = '홈택스·위택스 체납·연체 납부/분납 상담 먼저';
+  else if (state.loan === 'high') firstAct = '거래 은행에 고금리 대출 이자환급 대상 조회 → 서류 무료 발급 → 공고 오픈 시 신청';
+  else if (state.loan === 'repay') firstAct = '카카오뱅크·우리은행 119+ 상환·연체 상담 → 서류 무료 발급';
+  else if (now.length) firstAct = now[0].p.title + ' 문의 → 서류 무료 발급 → 공고 오픈 시 신청';
+  else firstAct = '기본서류 무료 발급 → 관심 사업 공고문 확인';
+
+  var script = '';
+  if (now.length) {
+    var firstScript = now.find(function (r) { return r.p.script; });
+    if (firstScript) script = '"' + firstScript.p.script + '"';
+  }
+  if (!script) script = '"안녕하세요, 소상공인 지원사업·은행 상생금융 대상인지 확인 부탁드립니다."';
+
+  var lines = [
+    '1. [스테이랩 매거진 2027년 1월호] 사장님 맞춤 진단 요약 (2026-12-28 기준)',
+    '2. ' + line2,
+    '3. 🔴 지금 바로 확인(' + now.length + '건): ' + (now.length ? now.map(function (r) { return r.p.title; }).join(', ') : '없음'),
+    '4. 🔵 미리 준비(' + prep.length + '건): ' + (prep.length ? prep.map(function (r) { return r.p.title; }).join(', ') : '없음'),
+    '5. ⚪ 조건 미충족·참고: ' + ref.length + '건',
+    '6. 내게 없는 서류(' + missing.length + '종): ' + (missing.length ? missing.map(function (d) { return d.name; }).join(', ') : '다 준비됨'),
+    '7. 먼저 할 일: ' + firstAct,
+    '8. 은행 문의 멘트: ' + script,
+    '9. 공식 확인: 소상공인24 sbiz24.kr · 경남신용보증재단 giba.or.kr · 창원시 changwon.go.kr · 한전 en-ter.co.kr',
+    '10. ※ 2026-12-28 기준 참고용 자가점검 요약입니다. 법률·세무·회계 자문 아님 — 실제 공고문·은행에서 반드시 확인하세요. (staymanagementlab-cmd)'
+  ];
+  return lines.join('\n');
+}
+function buildGeneralSummary() {
+  return [
+    '📰 스테이랩 매거진 · 2027년 1월호 (2026-12-28 기준)',
+    '40~50대 사장님용 소상공인 지원사업·은행 상생금융 14개를 한 번에 정리했어요!',
+    '',
+    '[정부·중기부]',
+    '1) 2027 사회보험료 지원 — 고용·산재 50~80%, 최대 5년 (12/30 첫 순차 공고 오픈 예정) · sbiz24.kr',
+    '2) 2027 소상공인 정책자금 4조 5,500억 — 일반경영안정자금 2%p 이차보전(최대 1억)·신용취약자금 1조(1%p 인하)·대환 4,000억 · sbiz24.kr',
+    '3) 신설: 건강돌봄 지원 — 검진 시 최대 10만 원 · sbiz24.kr / bizinfo.go.kr',
+    '4) 신설: 상생배달앱 지원 · sbiz24.kr / bizinfo.go.kr',
+    '5) 신설: 청년창업 안심보험 · sbiz24.kr / bizinfo.go.kr',
+    '',
+    '[은행권 상생금융]',
+    '6) 신한은행 — 연 6%↑ 고금리 대출 최대 4%p 이자환급·원금감면 (12/15 확대)',
+    '7) KB국민·NH농협 — 연 5%↑ 이자환급·원금상환 (KB 최대 4%p / NH 최대 3%p)',
+    '8) 우리은행 — 임차사업장 운영자금 430억, 최대 5,000만 원, 90% 보증, 5년',
+    '9) 카카오뱅크·우리은행 소상공인 119+ — 연체 예방·만기연장·장기분할 대환·금리 감면',
+    '10) BNK경남은행 등 청년희망사다리 — 만 17~39세·창업 7년 이내, 담보·보증료 없이 연 3%대 최대 3억 원',
+    '',
+    '[한전·기업]',
+    '11) 한전 소상공인 고효율기기 지원 — 2027 예산 440억, 2월 초 공고 예상, 1등급 40% 최대 480만 원 (1551-1212)',
+    '12) 카카오페이×함께일하는재단 오래오래 함께가게 — 2027년 2~4월 100개사 모집 예정',
+    '',
+    '[지역: 경남·창원]',
+    '13) 경상남도 소상공인 상생보험(민생회복대출 안심보험) — 2026-12-24 ~ 2027-03-31 · giba.or.kr',
+    '14) 창원 모바일 누비전 특별판매 — 10% 할인·가맹점 수수료 0%, 소진 시 종료 · changwon.go.kr',
+    '',
+    '📅 꼭 챙길 날짜: 2026-12-30 사회보험료 공고 오픈 / 2027-03-31 경남 상생보험 마감',
+    '📎 기본서류 5종 무료 발급: 사업자등록증명·부가가치세 과세표준증명(홈택스 hometax.go.kr) / 중소기업확인서(sminfo.mss.go.kr) / 납세증명서(홈택스·위택스 wetax.go.kr) / 4대보험 가입내역(4insure.or.kr)',
+    '🔗 보도 근거: yna.co.kr/view/AKR20261228061800030 · etoday.co.kr/news/view/2665634 · 4th.kr/news/articleView.html?idxno=2124194 · 4th.kr/news/articleView.html?idxno=2125001 · asiatoday.co.kr/kn/view.php?key=20261203010001445',
+    '',
+    '※ 2026-12-28 기준 참고용 정보이며 법률·세무·회계 자문이 아닙니다. 실제 자격·조건은 공고문·은행에서 확인하세요. (스테이랩 매거진)'
+  ].join('\n');
+}
+
+/* ---------- 복사 ---------- */
+function copyText(text, okMsg) {
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    ok = document.execCommand('copy');
+    ta.remove();
+  } catch (e) { ok = false; }
+  if (ok) { toast(okMsg || '복사했어요!'); return true; }
+  openTextSheet(text);
+  return false;
+}
+function openTextSheet(text) {
+  var sheet = document.getElementById('textSheet');
+  var ta = document.getElementById('tsText');
+  ta.value = text;
+  sheet.hidden = false;
+  document.body.classList.add('modal-open');
+  setTimeout(function () { ta.focus(); ta.select(); }, 30);
+}
+function closeTextSheet() {
+  document.getElementById('textSheet').hidden = true;
+  if (document.getElementById('confirmSheet').hidden && document.getElementById('privacyModal').hidden) document.body.classList.remove('modal-open');
+}
+
+/* ---------- 보안 모드·초기화 ---------- */
+function openPrivacy() {
+  var modal = document.getElementById('privacyModal');
+  var existing = document.getElementById('pmExisting');
+  var hasSaved = false;
+  try { hasSaved = localStorage.getItem(PREFIX + 'mode') === 'save'; } catch (e) {}
+  existing.hidden = !hasSaved;
+  modal.hidden = false;
+  modal.classList.add('open');
+  document.body.classList.add('modal-open');
+  var first = document.getElementById('pmWipe');
+  if (first) setTimeout(function () { first.focus(); }, 30);
+}
+function closePrivacy() {
+  var modal = document.getElementById('privacyModal');
+  modal.hidden = true;
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+function chooseMode(mode, fresh) {
+  if (mode === 'save') {
+    state.mode = 'save';
+    saveAll();
+    closePrivacy();
+    toast('💾 저장하며 시작해요 — 이 기기(피클에선 내 계정 기기)에만 저장되고, 🧹 지우기로 언제든 삭제돼요');
+  } else {
+    clearAllKeys();
+    if (fresh) state = defaultState();
+    state.mode = 'wipe';
+    closePrivacy();
+    toast(fresh ? '🧹 바로 삭제로 시작해요 — 창을 닫거나 새로고침하면 입력 내용이 사라져요'
+                : '🧹 저장된 내용을 지우고 ‘바로 삭제’ 모드로 바꿨어요 — 이 창을 닫으면 입력 내용이 사라져요');
+  }
+  if (fresh) { state.tab = 'cards'; state.cardView = 'wizard'; state.step = 0; }
+  applyFont();
+  updateTopbar();
+  renderAll();
+  scrollTop();
+}
+function toggleMode() {
+  if (state.mode === 'save') chooseMode('wipe', false);
+  else chooseMode('save', false);
+}
+function openConfirm() {
+  document.getElementById('confirmSheet').hidden = false;
+  document.body.classList.add('modal-open');
+}
+function closeConfirm() {
+  document.getElementById('confirmSheet').hidden = true;
+  if (document.getElementById('textSheet').hidden && document.getElementById('privacyModal').hidden) document.body.classList.remove('modal-open');
+}
+function resetAll() {
+  var m = state.mode;
+  clearAllKeys();
+  state = defaultState();
+  state.mode = m;
+  if (m === 'save') saveAll();
+  closeConfirm();
+  applyFont();
+  updateTopbar();
+  renderAll();
+  scrollTop();
+  toast('🧹 모든 입력을 지웠어요' + (m === 'save' ? ' — 저장된 내용도 함께 삭제했어요' : ''));
+}
+function docsNone() {
+  DOCS.forEach(function (d) {
+    state.docs[d.id] = false;
+    persistKey('doc_' + d.id, '');
+  });
+  state.docsUnknown = true;
+  persistKey('docsUnknown', '1');
+  document.querySelectorAll('[data-doc]').forEach(function (cb) { cb.checked = false; });
+  toast('괜찮아요 — 진단서에서 ‘없는 서류만 무료 발급 링크’로 안내해 드려요');
+}
+
+/* ---------- 도감 ---------- */
+var CAT_FILTERS = [
+  { id: 'all', label: '전체' },
+  { id: 'gov', label: '정부·중기부' },
+  { id: 'bank', label: '은행권' },
+  { id: 'corp', label: '한전·기업' },
+  { id: 'region', label: '지역(경남·창원)' },
+  { id: 'docs', label: '기본서류 5종' }
+];
+function progCardCatalog(p) {
+  var tags = catTag(p);
+  if (p.badge) tags += ' <span class="tag tag-note">' + esc(p.badge) + '</span>';
+  return '<article class="prog card" data-pid="' + p.id + '">' +
+    '<div class="prog-top"><div class="prog-tags">' + tags + '</div></div>' +
+    '<h2 class="prog-title">' + esc(p.title) + '</h2>' +
+    '<p class="prog-sub">' + esc(p.sub) + '</p>' +
+    '<p class="prog-date">📅 ' + esc(p.dateLabel) + '</p>' +
+    programInner(p, true) +
+    '</article>';
+}
+function renderCatalog() {
+  var host = document.getElementById('viewCatalog');
+  var filters = CAT_FILTERS.map(function (f) {
+    return '<button type="button" class="chip" data-action="cat-filter" data-cat="' + f.id + '" aria-pressed="' + (state.catFilter === f.id ? 'true' : 'false') + '">' + esc(f.label) + '</button>';
+  }).join('');
+  host.innerHTML = '' +
+    '<div class="card catalog-head">' +
+      '<h1>📚 전체 도감</h1>' +
+      '<p>2027년 1월호 수록 14개 지원사업 + 기본서류 5종 · 2026-12-28 기준 · 제외·종료 사업 미수록</p>' +
+      '<label class="search-wrap"><span class="sr-only">사업 검색</span>' +
+      '<input id="catSearch" class="search-input" type="search" placeholder="사업명·키워드 검색 (예: 냉장고, 고금리, 임차)" value="' + esc(state.catQuery || '') + '"></label>' +
+      '<div class="chips cat-filters" role="group" aria-label="분류 필터">' + filters + '</div>' +
+    '</div>' +
+    '<div id="catalogList"></div>';
+  renderCatalogList();
+}
+function renderCatalogList() {
+  var host = document.getElementById('catalogList');
+  if (!host) return;
+  var q = (state.catQuery || '').trim().toLowerCase();
+  var f = state.catFilter || 'all';
+  var showDocs = f === 'docs' || f === 'all';
+  var showProgs = f !== 'docs';
+  var progs = PROGRAMS.filter(function (p) {
+    if (f !== 'all' && f !== 'docs' && p.cat !== f) return false;
+    if (!q) return true;
+    var hay = [p.title, p.sub, p.table.form, (p.keywords || []).join(' '), CAT_LABEL[p.cat]].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  var docs = DOCS.filter(function (d) {
+    if (!q) return true;
+    var hay = [d.name, d.portal, d.tip].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  var html = '';
+  if (showProgs) {
+    if (progs.length) {
+      html += '<div class="grid-cards">' + progs.map(progCardCatalog).join('') + '</div>';
+    } else if (!showDocs || !docs.length) {
+      html += '<p class="cat-empty">🔍 ‘' + esc(q) + '’에 맞는 사업이 없어요. 다른 키워드로 검색해 보세요.</p>';
+    }
+  }
+  if (showDocs) {
+    html += '<section class="cat-docs-head"><h2 class="sec-title">📎 기본서류 5종 <span class="sec-count">' + docs.length + '</span></h2>' +
+      '<p class="sec-sub">어디서나 무료로 발급받을 수 있어요. 카드 6에서 체크한 서류는 진단서의 발급 리스트에서 빠져요.</p>' +
+      (docs.length ? '<div class="grid-cards">' + docs.map(function (d) { return docCardHTML(d, true); }).join('') + '</div>' : '<p class="cat-empty">검색어에 맞는 서류가 없어요.</p>') +
+      '<p class="link-note" style="margin-top:.75rem">※ 정부24(<a href="https://www.gov.kr" target="_blank" rel="noopener">gov.kr</a>)에서도 일부 증명서를 무료로 발급받을 수 있어요.</p>' +
+      '</section>';
+  }
+  if (!html) html = '<p class="cat-empty">🔍 ‘' + esc(q) + '’에 맞는 결과가 없어요. 다른 키워드로 검색해 보세요.</p>';
+  host.innerHTML = html;
+}
+function syncCatFilters() {
+  var q = document.getElementById('catSearch');
+  if (q && q.value !== (state.catQuery || '')) q.value = state.catQuery || '';
+  document.querySelectorAll('[data-action="cat-filter"]').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.cat === state.catFilter ? 'true' : 'false');
+  });
+}
+
+/* ============================================================
+   이벤트
+   ============================================================ */
+function handleChoice(el) {
+  var g = el.dataset.choice, v = el.dataset.val;
+  if (g === 'concerns') {
+    var i = state.concerns.indexOf(v);
+    if (i >= 0) state.concerns.splice(i, 1); else state.concerns.push(v);
+    persistKey('concerns', JSON.stringify(state.concerns));
+  } else if (g === 'industry') {
+    state.industry = state.industry === v ? null : v;
+    persistKey('industry', state.industry || '');
+  } else if (g === 'region' || g === 'bizType' || g === 'years' || g === 'age' || g === 'loan' || g === 'credit') {
+    state[g] = v;
+    persistKey(g, v);
+  }
+  syncChoiceGroup(g);
+}
+
+function handleAction(el) {
+  var a = el.dataset.action;
+  switch (a) {
+    case 'mode-wipe': if (!window.__slmInited) return; chooseMode('wipe', true); break;
+    case 'mode-save': if (!window.__slmInited) return; chooseMode('save', false); break;
+    case 'mode-toggle': toggleMode(); break;
+    case 'font-toggle':
+      state.font = !state.font;
+      persistKey('font', state.font ? '1' : '');
+      applyFont();
+      toast(state.font ? '가+ 큰 글씨를 켰어요' : '기본 글씨로 돌아왔어요');
+      break;
+    case 'prev': if (state.step > 0) goStep(state.step - 1); break;
+    case 'next':
+      if (state.step < 5) goStep(state.step + 1); else openReport();
+      break;
+    case 'open-report': openReport(); break;
+    case 'edit-answers':
+      state.tab = 'cards'; state.cardView = 'wizard';
+      persistKey('tab', 'cards'); persistKey('cardView', 'wizard');
+      renderAll(); scrollTop();
+      break;
+    case 'tab-cards': switchTab('cards'); break;
+    case 'tab-catalog': switchTab('catalog'); break;
+    case 'wipe-open': openConfirm(); break;
+    case 'confirm-cancel': closeConfirm(); break;
+    case 'confirm-wipe': resetAll(); break;
+    case 'text-close': closeTextSheet(); break;
+    case 'glossary-toggle': {
+      var panel = document.getElementById('glossaryPanel');
+      var open = el.getAttribute('aria-expanded') === 'true';
+      el.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (panel) panel.hidden = open;
+      break;
+    }
+    case 'docs-none': docsNone(); break;
+    case 'copy-bank': {
+      var p = null;
+      for (var i = 0; i < PROGRAMS.length; i++) if (PROGRAMS[i].id === el.dataset.id) p = PROGRAMS[i];
+      if (p && p.script) copyText(p.script, '은행 문의 멘트를 복사했어요!');
+      break;
+    }
+    case 'copy-10line': copyText(buildTenLine(), '10줄 요약을 복사했어요!'); break;
+    case 'copy-general': copyText(buildGeneralSummary(), '단톡방 공유용 요약을 복사했어요!'); break;
+    case 'copy-ai': copyText(AI_PROMPT, 'AI 프롬프트를 복사했어요!'); break;
+    case 'print': window.print(); break;
+    case 'ics-download': downloadICS(); break;
+    case 'jump-cal': { var s1 = document.getElementById('calSection'); if (s1) s1.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'jump-docs': { var s2 = document.getElementById('docsSec'); if (s2) s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'cat-filter':
+      state.catFilter = el.dataset.cat;
+      syncCatFilters();
+      renderCatalogList();
+      break;
+  }
+}
+
+document.addEventListener('click', function (e) {
+  var chip = e.target.closest('[data-choice]');
+  if (chip) { hideToast(); handleChoice(chip); return; }
+  var actEl = e.target.closest('[data-action]');
+  if (actEl) {
+    var quietActions = ['prev', 'next', 'glossary-toggle', 'tab-cards', 'tab-catalog', 'edit-answers', 'open-report', 'jump-cal', 'jump-docs', 'cat-filter'];
+    if (quietActions.indexOf(actEl.dataset.action) !== -1) hideToast();
+    handleAction(actEl);
+    return;
+  }
+  if (e.target.closest('#confirmSheet') && !e.target.closest('.sheet')) closeConfirm();
+  if (e.target.closest('#textSheet') && !e.target.closest('.sheet')) closeTextSheet();
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.matches('[data-ics]')) {
+    var pid = t.dataset.ics;
+    state.selected[pid] = t.checked;
+    persistKey('sel_' + pid, t.checked ? '1' : '');
+    document.querySelectorAll('input[data-ics="' + pid + '"]').forEach(function (cb) { cb.checked = t.checked; });
+    refreshCalCard();
+    if (t.checked) toast('📅 캘린더 목록에 담았어요 — 진단서 아래 📅 캘린더 저장에서 .ics 파일로 받으세요');
+  } else if (t.matches('[data-upcoming]')) {
+    state.upcoming = t.checked;
+    persistKey('upcoming', state.upcoming ? '1' : '');
+    refreshCalCard();
+  } else if (t.matches('[data-doc]')) {
+    var id = t.dataset.doc;
+    state.docs[id] = t.checked;
+    persistKey('doc_' + id, t.checked ? '1' : '');
+    if (t.checked) { state.docsUnknown = false; persistKey('docsUnknown', ''); }
+  } else if (t.matches('[data-rent]')) {
+    state.rent = t.checked;
+    persistKey('rent', state.rent ? '1' : '');
+  } else if (t.matches('[data-photo]')) {
+    var k = t.dataset.photo;
+    state.photos[k] = t.checked;
+    persistKey('photo_' + k, t.checked ? '1' : '');
+  } else if (t.matches('[data-prep]')) {
+    var pk = t.dataset.prep;
+    state.prep[pk] = t.checked;
+    persistKey('prep_' + pk, t.checked ? '1' : '');
+  } else if (t.id === 'memoInclude') {
+    state.memoInclude = t.checked;
+    persistKey('memoInclude', t.checked ? '1' : '');
+  }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'memoInput') {
+    state.memo = e.target.value.slice(0, 200);
+    persistKey('memo', state.memo);
+    renderMemoMatch();
+  } else if (e.target.id === 'catSearch') {
+    state.catQuery = e.target.value;
+    renderCatalogList();
+  }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var cs = document.getElementById('confirmSheet');
+  var ts = document.getElementById('textSheet');
+  if (cs && !cs.hidden) { closeConfirm(); return; }
+  if (ts && !ts.hidden) closeTextSheet();
+});
+
+/* 인쇄 시 접힌 상세 펼치기 */
+var _printOpened = [];
+window.addEventListener('beforeprint', function () {
+  _printOpened = [];
+  document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; _printOpened.push(d); });
+});
+window.addEventListener('afterprint', function () {
+  _printOpened.forEach(function (d) { d.open = false; });
+  _printOpened = [];
+});
+
+/* ---------- 초기화 ---------- */
+function init() {
+  var savedMode = null;
+  try { savedMode = localStorage.getItem(PREFIX + 'mode'); } catch (e) {}
+  if (savedMode === 'save') {
+    state = loadState();
+  } else {
+    clearAllKeys(); /* 바로 삭제 모드: 남아 있는 저장 흔적도 정리 */
+    state = defaultState();
+  }
+  applyFont();
+  updateTopbar();
+  renderAll();
+  openPrivacy();
+  window.__slmInited = true;
+}
+
+/* QA·디버그용 (읽기 전용 공개) */
+window.StayLabMagazine = {
+  buildICS: buildICS,
+  buildTenLine: buildTenLine,
+  buildGeneralSummary: buildGeneralSummary,
+  evaluateAll: evaluateAll,
+  getState: function () { return state; }
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
